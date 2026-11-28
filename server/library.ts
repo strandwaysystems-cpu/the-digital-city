@@ -18,6 +18,8 @@
  *   product_name: optional, product to recommend at the end of the article
  *   product_url:  optional, its Gumroad link
  *   product_pitch: optional, one sentence on why the reader wants it
+ *   seo_title:    optional, the exact <title> / og:title. Without it the
+ *                 title is "<title> | The Digital City Library".
  */
 
 import fs from "node:fs";
@@ -49,6 +51,7 @@ export interface Article {
   productName?: string;
   productUrl?: string;
   productPitch?: string;
+  seoTitle?: string;
   html: string;
   /** The article body as written (Markdown), served to agents that ask for it. */
   markdown: string;
@@ -84,6 +87,7 @@ export function parseArticle(slug: string, source: string): Article | null {
     productName: data.product_name || undefined,
     productUrl: data.product_url || undefined,
     productPitch: data.product_pitch || undefined,
+    seoTitle: data.seo_title || undefined,
     html: marked.parse(body, { async: false }) as string,
     markdown: body.trim(),
     readingMinutes: Math.max(1, Math.round(words / 220)),
@@ -124,7 +128,15 @@ export function enhanceHtml(html: string): { html: string; toc: { id: string; te
   out = out.replace(/<p><strong>Tip:<\/strong>\s*/g, '<p class="tip"><span class="tip-label">Tip</span>');
   out = out.replace(/<blockquote>\s*<p>✍️\s*/g, '<blockquote class="author-note"><p>');
   out = out.replace(/<hr>\s*<p><strong>Sources<\/strong><\/p>([\s\S]*)$/, '<section class="sources"><h4>Sources</h4>$1</section>');
-  out = out.replace(/<p>/, '<p class="intro">');
+  let from = 0;
+  for (let i = out.indexOf("<p>"); i !== -1; i = out.indexOf("<p>", from)) {
+    const before = out.slice(0, i);
+    if ((before.match(/<blockquote/g) || []).length === (before.match(/<\/blockquote>/g) || []).length) {
+      out = before + '<p class="intro">' + out.slice(i + 3);
+      break;
+    }
+    from = i + 3;
+  }
   return { html: out, toc };
 }
 
@@ -245,6 +257,8 @@ article ol{counter-reset:item}
 article ol li{position:relative;padding-left:44px;margin:16px 0;counter-increment:item}
 article ol li:before{content:counter(item);position:absolute;left:0;top:.15em;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--cyan);border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.08)}
 article code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:5px}
+article pre{margin:24px 0 28px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);overflow-x:auto;-webkit-overflow-scrolling:touch}
+article pre code{display:block;padding:0;background:none;border-radius:0;font-size:14px;line-height:1.65;color:var(--text);white-space:pre}
 article blockquote{margin:28px 0;padding:18px 22px;border-radius:14px;border:1px solid rgba(224,64,251,.25);background:rgba(224,64,251,.06);color:var(--body)}
 article blockquote p:last-child{margin-bottom:0}
 article blockquote.author-note{border:1px dashed rgba(251,191,36,.55);background:rgba(251,191,36,.06)}
@@ -437,7 +451,7 @@ ${signupCard(`library:${a.slug}`)}
 </main>`;
 
   return layout({
-    title: `${a.title} | The Digital City Library`,
+    title: a.seoTitle || `${a.title} | The Digital City Library`,
     description: a.description,
     canonicalPath: `/library/${a.slug}`,
     markdownPath: `/library/${a.slug}.md`,
