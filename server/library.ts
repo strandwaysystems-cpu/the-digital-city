@@ -20,6 +20,8 @@
  *   product_pitch: optional, one sentence on why the reader wants it
  *   seo_title:    optional, the exact <title> / og:title. Without it the
  *                 title is "<title> | The Digital City Library".
+ *   dates:        optional. "published-only" adds an article:published_time
+ *                 meta tag and leaves dateModified out of the JSON-LD.
  */
 
 import fs from "node:fs";
@@ -52,6 +54,7 @@ export interface Article {
   productUrl?: string;
   productPitch?: string;
   seoTitle?: string;
+  publishedOnly?: boolean;
   html: string;
   /** The article body as written (Markdown), served to agents that ask for it. */
   markdown: string;
@@ -88,6 +91,7 @@ export function parseArticle(slug: string, source: string): Article | null {
     productUrl: data.product_url || undefined,
     productPitch: data.product_pitch || undefined,
     seoTitle: data.seo_title || undefined,
+    publishedOnly: data.dates === "published-only" || undefined,
     html: marked.parse(body, { async: false }) as string,
     markdown: body.trim(),
     readingMinutes: Math.max(1, Math.round(words / 220)),
@@ -354,6 +358,8 @@ export function layout(opts: {
   /** Extra schema.org nodes for the page; Organization and WebSite are always included. */
   graph?: object[];
   nav?: "library" | "none";
+  /** Extra tags for <head>, already escaped. */
+  extraHead?: string;
 }): string {
   const url = `${SITE_URL}${opts.canonicalPath}`;
   return `<!doctype html>
@@ -372,7 +378,7 @@ ${opts.markdownPath ? `<link rel="alternate" type="text/markdown" href="${esc(op
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:site_name" content="The Digital City">
 <meta property="og:image" content="${SITE_URL}/logo.jpg">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary">${opts.extraHead ? `\n${opts.extraHead}` : ""}
 <meta name="theme-color" content="#0a0a1a">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -456,6 +462,7 @@ ${signupCard(`library:${a.slug}`)}
     canonicalPath: `/library/${a.slug}`,
     markdownPath: `/library/${a.slug}.md`,
     ogType: "article",
+    extraHead: a.publishedOnly ? `<meta property="article:published_time" content="${a.date}">` : undefined,
     body,
     jsonLd: {
       "@context": "https://schema.org",
@@ -463,7 +470,7 @@ ${signupCard(`library:${a.slug}`)}
       headline: a.title,
       description: a.description,
       datePublished: a.date,
-      dateModified: a.date,
+      ...(a.publishedOnly ? {} : { dateModified: a.date }),
       articleSection: district,
       mainEntityOfPage: `${SITE_URL}/library/${a.slug}`,
       image: `${SITE_URL}/logo.jpg`,
