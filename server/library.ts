@@ -286,6 +286,8 @@ article hr{border:0;height:1px;background:var(--line);margin:56px 0}
 .sources ul li:before{background:var(--muted)}
 
 /* Cards */
+.pullout{margin:32px 0;padding:22px 26px;border-radius:14px;background:#11142a;border-left:3px solid var(--cyan)}
+.pullout p{margin:0;font-size:19px;line-height:1.7;color:var(--text)}
 .card{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:30px;margin:32px 0}
 .card h2,.card h3{margin-top:0}
 .card.product{position:relative;border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,rgba(224,64,251,.7),rgba(34,211,238,.7)) border-box;box-shadow:0 20px 60px -30px rgba(224,64,251,.45)}
