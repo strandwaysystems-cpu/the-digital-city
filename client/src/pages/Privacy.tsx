@@ -22,6 +22,10 @@ export default function Privacy() {
             <Link href="/" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
               Home
             </Link>
+            {/* Plain <a>: /about is server-rendered, not a client route. */}
+            <a href="/about" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
+              About
+            </a>
             <Link href="/store" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
               Store
             </Link>
@@ -36,14 +40,14 @@ export default function Privacy() {
           <h1 className="text-4xl font-extrabold text-white mb-2 tracking-tight">
             Privacy <span className="text-glow-cyan">Policy</span>
           </h1>
-          <p className="text-white/40 text-sm mb-12">Last updated: November 27, 2026</p>
+          <p className="text-white/40 text-sm mb-12">Last updated: December 1, 2026</p>
 
           <div className="space-y-10 text-white/70 leading-relaxed text-[15px]">
             {/* Introduction */}
             <div>
               <h2 className="text-xl font-bold text-white mb-3">1. Introduction</h2>
               <p>
-                The Digital City ("we," "our," or "us") is operated by Strandway Systems. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website buildyourdigitalcity.com (the "Site") and purchase our digital products and services. We are committed to protecting your personal data in compliance with the General Data Protection Regulation (GDPR), the UK Data Protection Act 2018, and applicable privacy laws.
+                The Digital City ("we," "our," or "us") is operated by Strandway Ventures. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website buildyourdigitalcity.com (the "Site") and purchase our digital products and services. We are committed to protecting your personal data in compliance with the General Data Protection Regulation (GDPR), the UK Data Protection Act 2018, and applicable privacy laws.
               </p>
             </div>
 
@@ -51,7 +55,7 @@ export default function Privacy() {
             <div>
               <h2 className="text-xl font-bold text-white mb-3">2. Data Controller</h2>
               <p>
-                Strandway Systems is the data controller responsible for your personal data. If you have questions about this Privacy Policy or our data practices, you may contact us at hello@buildyourdigitalcity.com.
+                Strandway Ventures is the data controller responsible for your personal data. If you have questions about this Privacy Policy or our data practices, you may contact us at hello@buildyourdigitalcity.com.
               </p>
             </div>
 
@@ -207,7 +211,7 @@ export default function Privacy() {
                 If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us at:
               </p>
               <div className="mt-4 glass-card p-6">
-                <p className="text-white font-semibold">Strandway Systems</p>
+                <p className="text-white font-semibold">Strandway Ventures</p>
                 <p className="text-white/60 mt-1">Email: hello@buildyourdigitalcity.com</p>
                 <p className="text-white/60">Website: buildyourdigitalcity.com</p>
               </div>
@@ -224,7 +228,7 @@ export default function Privacy() {
         <div className="container flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img src={LOGO} alt="The Digital City" className="w-6 h-6 rounded-md" />
-            <span className="text-sm font-medium text-white/40">Strandway Systems · 2026</span>
+            <span className="text-sm font-medium text-white/40">Strandway Ventures · 2026</span>
           </div>
           <div className="flex items-center gap-6">
             <Link href="/terms" className="text-xs text-white/30 hover:text-white/60 transition-colors font-medium">Terms</Link>

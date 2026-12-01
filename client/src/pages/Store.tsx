@@ -225,6 +225,9 @@ export default function Store() {
             <a href="/library" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
               Library
             </a>
+            <a href="/about" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
+              About
+            </a>
             <Link href="/store" className="text-xs text-cyan-400 transition-colors hidden sm:block font-medium tracking-wide uppercase">
               Store
             </Link>
@@ -322,7 +325,7 @@ export default function Store() {
         <div className="container flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img src={LOGO} alt="The Digital City" className="w-6 h-6 rounded-md" />
-            <span className="text-sm font-medium text-white/40">Strandway Systems · 2026</span>
+            <span className="text-sm font-medium text-white/40">Strandway Ventures · 2026</span>
           </div>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="text-xs text-white/30 hover:text-white/60 transition-colors font-medium">

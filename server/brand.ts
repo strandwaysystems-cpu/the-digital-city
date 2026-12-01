@@ -9,7 +9,7 @@ export const SITE_URL = (process.env.SITE_URL || "https://buildyourdigitalcity.c
 
 export const BRAND = {
   name: "The Digital City",
-  legalOperator: "Strandway Systems",
+  legalOperator: "Strandway Ventures",
   tagline: "How the internet economy really works.",
   description:
     "The Digital City publishes plain-English guides, frameworks and digital products on how online businesses actually make money: affiliate marketing, semi-passive business ideas, digital products, and the tools and platforms worth using.",

@@ -272,7 +272,7 @@ ${content}
     description: ABOUT_DESCRIPTION,
     canonicalPath: "/about",
     markdownPath: "/about.md",
-    nav: "none",
+    nav: "about",
     extraHead: `<meta name="twitter:title" content="${esc(`About | ${BRAND.name}`)}">\n<meta name="twitter:description" content="${esc(ABOUT_DESCRIPTION)}">`,
     graph: [{ ...webPageNode("/about", `About ${BRAND.name}`, ABOUT_DESCRIPTION, "AboutPage"), "@id": `${SITE_URL}/about#about` }],
     body,
