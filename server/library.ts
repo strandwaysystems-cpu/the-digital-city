@@ -359,7 +359,7 @@ export function layout(opts: {
   markdownPath?: string;
   /** Extra schema.org nodes for the page; Organization and WebSite are always included. */
   graph?: object[];
-  nav?: "library" | "none";
+  nav?: "library" | "about" | "none";
   /** Extra tags for <head>, already escaped. */
   extraHead?: string;
 }): string {
@@ -396,7 +396,8 @@ ${opts.jsonLd ? jsonLdScript(opts.jsonLd) : ""}
 <nav><div class="wrap">
   <a class="brand" href="/" aria-label="The Digital City home"><img src="/logo.jpg" alt=""><span>The Digital City</span></a>
   <div class="links">
-    <a${opts.nav === "none" ? "" : ' class="on"'} href="/library">Library</a>
+    <a${!opts.nav || opts.nav === "library" ? ' class="on"' : ""} href="/library">Library</a>
+    <a class="hide-sm${opts.nav === "about" ? " on" : ""}" href="/about">About</a>
     <a class="hide-sm" href="/store">Store</a>
     <a class="btn" href="/#subscribe">Get Started</a>
   </div>

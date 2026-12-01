@@ -22,6 +22,10 @@ export default function Terms() {
             <Link href="/" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
               Home
             </Link>
+            {/* Plain <a>: /about is server-rendered, not a client route. */}
+            <a href="/about" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
+              About
+            </a>
             <Link href="/store" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
               Store
             </Link>
@@ -36,14 +40,14 @@ export default function Terms() {
           <h1 className="text-4xl font-extrabold text-white mb-2 tracking-tight">
             Terms of <span className="text-glow-cyan">Service</span>
           </h1>
-          <p className="text-white/40 text-sm mb-12">Last updated: November 27, 2026</p>
+          <p className="text-white/40 text-sm mb-12">Last updated: December 1, 2026</p>
 
           <div className="space-y-10 text-white/70 leading-relaxed text-[15px]">
             {/* Introduction */}
             <div>
               <h2 className="text-xl font-bold text-white mb-3">1. Agreement to Terms</h2>
               <p>
-                By accessing or using the website buildyourdigitalcity.com (the "Site") and purchasing digital products offered by The Digital City, operated by Strandway Systems ("we," "our," or "us"), you agree to be bound by these Terms of Service. If you do not agree to these terms, do not use the Site or purchase our products.
+                By accessing or using the website buildyourdigitalcity.com (the "Site") and purchasing digital products offered by The Digital City, operated by Strandway Ventures ("we," "our," or "us"), you agree to be bound by these Terms of Service. If you do not agree to these terms, do not use the Site or purchase our products.
               </p>
             </div>
 
@@ -131,7 +135,7 @@ export default function Terms() {
             <div>
               <h2 className="text-xl font-bold text-white mb-3">8. Intellectual Property</h2>
               <p>
-                All content on the Site and within our Products — including text, graphics, logos, designs, frameworks, and methodologies — is the intellectual property of Strandway Systems and is protected by copyright, trademark, and other intellectual property laws. Unauthorized use, reproduction, or distribution is strictly prohibited.
+                All content on the Site and within our Products — including text, graphics, logos, designs, frameworks, and methodologies — is the intellectual property of Strandway Ventures and is protected by copyright, trademark, and other intellectual property laws. Unauthorized use, reproduction, or distribution is strictly prohibited.
               </p>
             </div>
 
@@ -169,7 +173,7 @@ export default function Terms() {
             <div>
               <h2 className="text-xl font-bold text-white mb-3">12. Limitation of Liability</h2>
               <p>
-                To the maximum extent permitted by applicable law, Strandway Systems shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses resulting from your use of the Site or Products. Our total liability for any claim arising from these Terms shall not exceed the amount you paid for the specific Product giving rise to the claim.
+                To the maximum extent permitted by applicable law, Strandway Ventures shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses resulting from your use of the Site or Products. Our total liability for any claim arising from these Terms shall not exceed the amount you paid for the specific Product giving rise to the claim.
               </p>
             </div>
 
@@ -177,7 +181,7 @@ export default function Terms() {
             <div>
               <h2 className="text-xl font-bold text-white mb-3">13. Indemnification</h2>
               <p>
-                You agree to indemnify and hold harmless Strandway Systems, its officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including reasonable legal fees) arising from your use of the Site or Products, your violation of these Terms, or your violation of any rights of a third party.
+                You agree to indemnify and hold harmless Strandway Ventures, its officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including reasonable legal fees) arising from your use of the Site or Products, your violation of these Terms, or your violation of any rights of a third party.
               </p>
             </div>
 
@@ -185,7 +189,7 @@ export default function Terms() {
             <div>
               <h2 className="text-xl font-bold text-white mb-3">14. Governing Law</h2>
               <p>
-                These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Strandway Systems operates, without regard to conflict of law principles. Any disputes arising under these Terms shall be resolved through good-faith negotiation, and if unresolved, through binding arbitration or the courts of competent jurisdiction.
+                These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Strandway Ventures operates, without regard to conflict of law principles. Any disputes arising under these Terms shall be resolved through good-faith negotiation, and if unresolved, through binding arbitration or the courts of competent jurisdiction.
               </p>
             </div>
 
@@ -212,7 +216,7 @@ export default function Terms() {
                 If you have questions about these Terms of Service, please contact us at:
               </p>
               <div className="mt-4 glass-card p-6">
-                <p className="text-white font-semibold">Strandway Systems</p>
+                <p className="text-white font-semibold">Strandway Ventures</p>
                 <p className="text-white/60 mt-1">Email: hello@buildyourdigitalcity.com</p>
                 <p className="text-white/60">Website: buildyourdigitalcity.com</p>
               </div>
@@ -226,7 +230,7 @@ export default function Terms() {
         <div className="container flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img src={LOGO} alt="The Digital City" className="w-6 h-6 rounded-md" />
-            <span className="text-sm font-medium text-white/40">Strandway Systems · 2026</span>
+            <span className="text-sm font-medium text-white/40">Strandway Ventures · 2026</span>
           </div>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="text-xs text-white/30 hover:text-white/60 transition-colors font-medium">Privacy</Link>
