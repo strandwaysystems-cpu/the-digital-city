@@ -161,32 +161,66 @@ export function storeMarkdown(prods: GumroadProduct[]): string {
   ].join("\n") + "\n";
 }
 
-const ABOUT_PARAGRAPHS = [
-  `${BRAND.name} explains how the internet economy actually works, for people who want to take part in it as owners and builders, not just users.`,
-  "Most people experience the internet as renters: they create value on platforms they don't control. The Digital City maps the alternative. It breaks online business into five districts (Intelligent & Autonomous, Attention & Media, E-Commerce & Retail, Financial & Fintech, and Software & Enterprise) and shows how money moves in each.",
-  "Everything here is practical and built in public: the frameworks come from actually building a portfolio of online businesses, not from theory. No hype, no get-rich-quick promises.",
-  `${BRAND.name} is operated by ${BRAND.legalOperator}.`,
+// ─── About page copy ──────────────────────────────────────────────────────────
+// One source for the HTML page (/about) and its Markdown version (/about.md).
+
+const ABOUT_LEDE = "The internet is a city. I wrote the map I couldn't find.";
+export const ABOUT_DESCRIPTION =
+  "Why I built The Digital City: a map of how the internet economy really works, for people who need to see the whole system before they build in it.";
+const BOOK_TITLE = "The Digital City: How the Internet Economy Really Works";
+const BOOK_URL = "https://buildyourdigitalcity.gumroad.com/l/e-book";
+
+/** Paragraph pieces: plain strings are escaped; {html} is trusted markup. */
+type Piece = string | { html: string; md: string };
+type Block = { h2?: string; p?: Piece[]; pullout?: string };
+
+const ABOUT_BLOCKS: Block[] = [
+  { p: ["Hi, I'm Chandler. I live on Prince Edward Island, Canada, and I build and run a small portfolio of online businesses under Strandway Ventures. That includes travel guide sites covering places from Croatia's coast to Riga, plus a couple of service businesses I run for clients."] },
+  { h2: "How I think" },
+  { p: ["I've never been someone who can be handed one lane, told to put my head down and follow it. I need to understand all the moving parts. Once I can see how the whole system fits together, I can work out exactly where I fit and how to move within it. That's a big part of why a corporate job never worked for me. I could do the work, but I couldn't see the machine I was part of, and not seeing it drove me crazy."] },
+  { p: ["So I look at everything as a system. When I see a website, I don't just see a website. I see where its traffic comes from, how it makes money, what it would sell for, and who's really getting paid. When I see a platform, I want to know who owns the land and who's paying the rent."] },
+  { p: ["I think like an owner, not an employee: a capitalist in the digital city. I'd rather own five small things that compound than work hard on one thing someone else owns. That's why I don't run one business. I run a portfolio: travel guide sites, client services and digital products. Each one is a building in the same city, and each one teaches me something the others can use."] },
+  { pullout: "Most online gurus will tell you to pick one thing and focus on it. Honestly, that's good advice for a lot of people. But it never worked for me. Put me in one niche and I lose the bigger picture, and the bigger picture is where I do my best thinking. I'm not scattered across random ideas. I'm building several assets inside one system I understand, so a lesson from one site makes the next one better. If your brain works like mine, the one-thing advice won't feel like focus. It'll feel like a cage. This book is for you." },
+  { p: ["And I want freedom more than I want a title. The goal was never a bigger job. It was building assets that earn whether or not I'm sitting at a desk, so I can live and work from anywhere."] },
+  { h2: "Why I wrote the book" },
+  { p: ["When I started building online, I went looking for one book that explained how the internet economy actually works. I didn't want \"10 ways to make money online.\" I wanted the structure underneath: why some websites are worth fifty times what they earn in a month while others are worth nothing, why some niches pay and others don't, and how anyone ends up owning anything online."] },
+  { p: ["I never found it. What I found was tactics with an expiry date. A strategy would work right up until I'd figured it out, and then the algorithm changed."] },
+  { p: ["So I wrote the map myself. The way I came to see it, the internet works like a city. It has districts, roads (traffic), utilities (infrastructure) and real estate (websites). Most people live in it as renters, and a smaller group owns the buildings. Once I saw it that way, my own decisions got clearer, and the idea held up even as the tactics kept changing. The Digital City is that map, written for people whose brains work the way mine does."] },
+  { h2: "How it became a thing" },
+  { p: [
+      "That framework turned into ",
+      { html: `<a href="${BOOK_URL}"><em>${BOOK_TITLE}</em></a>`, md: `[*${BOOK_TITLE}*](${BOOK_URL})` },
+      ", a 20-chapter, roughly 36,000-word book that I wrote in early 2026. It covers the five districts of the internet economy, websites as property, traffic as foot traffic, the main revenue models, and how a portfolio of digital assets compounds over time.",
+  ] },
+  { p: [
+      "The book needed a home, and this site is it. It started as a place to sell the book. Now it also has a free Library with a new plain-English guide every Monday, plus worksheets and toolkits for putting the framework to work. I build most of it with AI tools, and I write about exactly how I do that in ",
+      { html: `<a href="/library">the Library</a>`, md: `[the Library](${SITE_URL}/library)` },
+      ".",
+  ] },
+  { h2: "What this isn't" },
+  { p: ["This isn't a get-rich-quick site. Everything here comes from building real assets, including the ones that haven't worked yet. If something is slow, hard or uncertain, I'll say so."] },
+  { h2: "Get in touch" },
+  { p: [
+      "Questions, pushback or a project you're building? Email ",
+      { html: `<a href="mailto:${BRAND.email}">${BRAND.email}</a>`, md: `[${BRAND.email}](mailto:${BRAND.email})` },
+      " or use the ",
+      { html: `<a href="/contact">contact page</a>`, md: `[contact page](${SITE_URL}/contact)` },
+      ". I read everything.",
+  ] },
 ];
 
-const ABOUT_OFFER = [
-  ["The Library", "/library", "Free, plain-English guides to making money online."],
-  ["The newsletter", "/#subscribe", "One clear breakdown every week."],
-  ["The Store", "/store", "Worksheets, toolkits and the Digital City e-book."],
-];
+const pieceHtml = (x: Piece) => (typeof x === "string" ? esc(x) : x.html);
+const pieceMd = (x: Piece) => (typeof x === "string" ? x : x.md);
+const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export function aboutMarkdown(): string {
-  return [
-    `# About ${BRAND.name}`,
-    "",
-    `> ${BRAND.tagline}`,
-    "",
-    ...ABOUT_PARAGRAPHS.flatMap(p => [p, ""]),
-    "## What we publish",
-    "",
-    ...ABOUT_OFFER.map(([n, href, d]) => `- [${n}](${SITE_URL}${href}): ${d}`),
-    "",
-    `Contact: ${BRAND.email} · [Contact page](${SITE_URL}/contact)`,
-  ].join("\n") + "\n";
+  const lines = [`# About ${BRAND.name}`, "", `> **${ABOUT_LEDE}**`, ""];
+  for (const b of ABOUT_BLOCKS) {
+    if (b.h2) lines.push(`## ${b.h2}`, "");
+    if (b.p) lines.push(b.p.map(pieceMd).join(""), "");
+    if (b.pullout) lines.push(`> ${b.pullout}`, "");
+  }
+  return lines.join("\n").trimEnd() + "\n";
 }
 
 export function contactMarkdown(): string {
@@ -218,25 +252,29 @@ function heroBlock(pill: string, title: string, lede: string) {
 }
 
 export function renderAbout(): string {
-  const body = `${heroBlock(BRAND.name, `About ${BRAND.name}`, BRAND.tagline)}
+  let first = true;
+  const content = ABOUT_BLOCKS.map(b => {
+    if (b.h2) return `<h2 id="${slugify(b.h2)}">${esc(b.h2)}</h2>`;
+    if (b.pullout) return `<div class="pullout"><p>${esc(b.pullout)}</p></div>`;
+    const cls = first ? ' class="intro"' : "";
+    first = false;
+    return `<p${cls}>${(b.p || []).map(pieceHtml).join("")}</p>`;
+  }).join("\n");
+
+  const body = `${heroBlock(BRAND.name, `About ${BRAND.name}`, ABOUT_LEDE)}
 <main class="wrap">
 <article>
-${ABOUT_PARAGRAPHS.map((p, i) => `<p${i === 0 ? ' class="intro"' : ""}>${esc(p)}</p>`).join("\n")}
-<h2 id="what-we-publish">What we publish</h2>
-<ul>
-${ABOUT_OFFER.map(([n, href, d]) => `<li><a href="${href}"><strong>${esc(n)}</strong></a>: ${esc(d)}</li>`).join("\n")}
-</ul>
-<h2 id="get-in-touch">Get in touch</h2>
-<p>Email <a href="mailto:${BRAND.email}">${BRAND.email}</a> or see the <a href="/contact">contact page</a>.</p>
+${content}
 </article>
 </main>`;
   return layout({
     title: `About | ${BRAND.name}`,
-    description: `What ${BRAND.name} is, who runs it, and what it publishes.`,
+    description: ABOUT_DESCRIPTION,
     canonicalPath: "/about",
     markdownPath: "/about.md",
     nav: "none",
-    graph: [{ ...webPageNode("/about", `About ${BRAND.name}`, BRAND.description, "AboutPage"), "@id": `${SITE_URL}/about#about` }],
+    extraHead: `<meta name="twitter:title" content="${esc(`About | ${BRAND.name}`)}">\n<meta name="twitter:description" content="${esc(ABOUT_DESCRIPTION)}">`,
+    graph: [{ ...webPageNode("/about", `About ${BRAND.name}`, ABOUT_DESCRIPTION, "AboutPage"), "@id": `${SITE_URL}/about#about` }],
     body,
   });
 }
