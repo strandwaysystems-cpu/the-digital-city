@@ -26,11 +26,11 @@ leads with the newest article.
 
 | Week of | Article | Type | Product at the end |
 |---|---|---|---|
-| Nov 30 | Affiliate Marketing in 2027: What's Changed and What Still Works | Yearly guide | District Selector Worksheet (CA$9) |
-| Dec 7 | 7 Semi-Passive Online Business Ideas to Try in 2027 | Idea list | Owner vs. Renter Self-Assessment (CA$17) |
-| Dec 14 | The Best Platforms to Sell Digital Products in 2027 | Tools | The 90-Day Digital Property Builder (CA$79) |
-| Dec 21 | Hostinger Reach vs Kit vs Beehiiv vs MailerLite: Which Newsletter Platform to Use | Tools | The Digital City Prompt Kit (CA$27) |
-| Dec 28 | Your Year-End Owner-or-Renter Audit | Yearly guide | Owner vs. Renter Self-Assessment (CA$17) |
+| Nov 30 | Affiliate Marketing in 2027: What's Changed and What Still Works | Yearly guide | District Selector Worksheet ($7) |
+| Dec 7 | 7 Semi-Passive Online Business Ideas to Try in 2027 | Idea list | Owner vs. Renter Self-Assessment ($12) |
+| Dec 14 | The Best Platforms to Sell Digital Products in 2027 | Tools | The 90-Day Digital Property Builder ($57) |
+| Dec 21 | Hostinger Reach vs Kit vs Beehiiv vs MailerLite: Which Newsletter Platform to Use | Tools | The Digital City Prompt Kit ($19) |
+| Dec 28 | Your Year-End Owner-or-Renter Audit | Yearly guide | Owner vs. Renter Self-Assessment ($12) |
 
 You've used all three newsletter platforms across your brands, so the Dec 21
 comparison can draw on real experience. That firsthand detail is what makes
@@ -101,21 +101,21 @@ automatically, and `/robots.txt` points search engines to it.
   e.g. *"Some links in this article are affiliate links. If you sign up
   through them I may earn a commission, at no extra cost to you."*
 
-## Product ladder (Gumroad, as of 2026-11-27)
+## Product ladder (Gumroad, as of 2026-12-19)
 
-All nine products are published. Prices are in CAD.
+All nine products are published. Prices are in USD (switched from CAD on 2026-12-19; Gumroad shows buyers their own currency at checkout).
 
 | Step | Product | Price |
 |---|---|---|
 | Entry | The Invisible Economy | Pay what you want (suggested $1) |
-| Low-cost tools | The Digital City Quick Reference | $7 |
-| | District Selector Worksheet | $9 |
-| | Owner vs. Renter Self-Assessment | $17 |
-| | The Digital City Prompt Kit | $27 |
-| Core | The 90-Day Digital Property Builder | $79 |
-| | Digital Asset Valuation Toolkit | $97 |
-| | The Digital City E-book | $99 |
-| Top | Portfolio OS Worksheet | $127 |
+| Low-cost tools | The Digital City Quick Reference | $5 |
+| | District Selector Worksheet | $7 |
+| | Owner vs. Renter Self-Assessment | $12 |
+| | The Digital City Prompt Kit | $19 |
+| Core | The 90-Day Digital Property Builder | $57 |
+| | Digital Asset Valuation Toolkit | $69 |
+| | The Digital City E-book | $69 |
+| Top | Portfolio OS Worksheet | $89 |
 
 Aug 1 to Nov 27, 2026: 52 product page views in total, all "direct", and
 0 sales. The catalog is not the bottleneck; traffic is.

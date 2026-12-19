@@ -92,19 +92,19 @@ const FALLBACK_PRODUCTS: DisplayProduct[] = [
     name: "Owner vs Renter Assessment",
     typeLabel: "Assessment",
     icon: Sparkles,
-    price: "CA$17",
+    price: "$12",
     isFree: false,
     desc: "Discover where you stand in the digital economy — building assets that compound, or renting attention from platforms that do.",
     href: "https://buildyourdigitalcity.gumroad.com/l/owner-vs-renter",
     external: true,
-    cta: "Get It · CA$17",
+    cta: "Get It · $12",
   },
   {
     key: "digital-city-ebook",
     name: "The Digital City",
     typeLabel: "Ebook",
     icon: BookOpen,
-    price: "$39",
+    price: "$69",
     isFree: false,
     desc: "The complete guide to understanding the internet economy and building digital assets that compound.",
     href: "/store",
@@ -506,7 +506,7 @@ function BookSection() {
     (p) => p.shortUrl.includes("/l/e-book") || (!p.isFree && /e-?book/i.test(p.name)),
   );
   const dbFlagship = db.data?.find((p) => p.productType === "ebook" && !p.isFree);
-  const flagshipPrice = liveFlagship?.formattedPrice ?? (dbFlagship ? formatPrice(dbFlagship.price) : "$39");
+  const flagshipPrice = liveFlagship?.formattedPrice ?? (dbFlagship ? formatPrice(dbFlagship.price) : "$69");
   const flagshipCover = liveFlagship?.thumbnailUrl || dbFlagship?.coverImageUrl || LOGO;
 
   return (

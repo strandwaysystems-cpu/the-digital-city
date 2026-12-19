@@ -46,7 +46,7 @@ const ASSESSMENT: DisplayProduct = {
   key: "owner-vs-renter",
   name: "Owner vs Renter Assessment",
   typeLabel: "ASSESSMENT",
-  price: "$9",
+  price: "$12",
   description:
     "Discover where you stand in the digital economy. This assessment reveals whether you're building assets that compound — or renting attention from platforms that do.",
   status: "live",
@@ -60,7 +60,7 @@ const FALLBACK_PRODUCTS: DisplayProduct[] = [
     key: "the-digital-city-ebook",
     name: "The Digital City",
     typeLabel: "EBOOK",
-    price: "$39",
+    price: "$69",
     description:
       "The complete guide to understanding the internet economy and building digital assets that compound. Five districts, one framework, unlimited upside.",
     status: "coming-soon",
