@@ -5,7 +5,7 @@ description: Seven semi-passive online business ideas for 2027, with the real up
 district: city-planning
 date: 2026-12-21
 dates: published-only
-status: draft
+status: published
 product_name: District Selector Worksheet
 product_url: https://buildyourdigitalcity.gumroad.com/l/district-selector
 product_pitch: Stuck between two ideas on this list? Score all five districts against your skills, interests and resources in about fifteen minutes, then get one specific first move for the winner.
