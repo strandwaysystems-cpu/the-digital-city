@@ -416,6 +416,33 @@ ${opts.body}
 </html>`;
 }
 
+/**
+ * Reads a "## Frequently asked questions" (or "## FAQ") section from an
+ * article's Markdown: each "### Question" followed by its answer text, up to
+ * the next "## " heading or "---" rule. Returns [] when there is none. Used
+ * for FAQPage structured data so search and AI answers can quote it.
+ */
+export function extractFaq(markdown: string): { q: string; a: string }[] {
+  const lines = markdown.split(/\r?\n/);
+  const start = lines.findIndex(l => /^##\s+(frequently asked questions|faqs?)\s*$/i.test(l.trim()));
+  if (start === -1) return [];
+  const items: { q: string; a: string }[] = [];
+  let current: { q: string; a: string[] } | null = null;
+  for (const line of lines.slice(start + 1)) {
+    if (/^##\s/.test(line) || /^---\s*$/.test(line)) break;
+    const h = line.match(/^###\s+(.+)$/);
+    if (h) {
+      if (current) items.push({ q: current.q, a: current.a.join(" ").trim() });
+      current = { q: h[1].trim(), a: [] };
+    } else if (current && line.trim()) {
+      current.a.push(line.trim());
+    }
+  }
+  if (current) items.push({ q: current.q, a: current.a.join(" ").trim() });
+  const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*_`]/g, "").trim();
+  return items.map(i => ({ q: plain(i.q), a: plain(i.a) })).filter(i => i.q && i.a);
+}
+
 export function renderArticle(a: Article): string {
   const district = DISTRICTS[a.district];
   const product =
@@ -467,7 +494,7 @@ ${signupCard(`library:${a.slug}`)}
     ogType: "article",
     extraHead: a.publishedOnly ? `<meta property="article:published_time" content="${a.date}">` : undefined,
     body,
-    jsonLd: {
+    jsonLd: withFaq(a.markdown, {
       "@context": "https://schema.org",
       "@type": "Article",
       headline: a.title,
@@ -484,8 +511,25 @@ ${signupCard(`library:${a.slug}`)}
         logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.jpg` },
         sameAs: SOCIALS.map(x => x.url),
       },
-    },
+    }),
   });
+}
+
+/** Adds a FAQPage node next to the Article when the article has an FAQ section. */
+function withFaq(markdown: string, article: Record<string, unknown>): object {
+  const faq = extractFaq(markdown);
+  if (!faq.length) return article;
+  const { "@context": context, ...rest } = article;
+  return {
+    "@context": context,
+    "@graph": [
+      rest,
+      {
+        "@type": "FAQPage",
+        mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+    ],
+  };
 }
 
 export function renderIndex(articles: Article[], district?: string): string {

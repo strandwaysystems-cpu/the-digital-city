@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  extractFaq,
   isVisible,
   loadArticles,
   parseArticle,
@@ -89,5 +90,40 @@ describe("enhanceHtml", () => {
     expect(html).toContain('class="author-note"');
     expect(html).toContain('<div class="table-wrap"><table>');
     expect(html).toContain('<section class="sources"><h4>Sources</h4>');
+  });
+});
+
+describe("extractFaq", () => {
+  const md = `Intro.
+
+## Frequently asked questions
+
+### Is it **really** passive?
+
+No. It needs [small upkeep](/library/x).
+
+### Second question?
+
+Line one.
+Line two.
+
+---
+
+**Sources**
+`;
+  it("reads questions and plain-text answers from the FAQ section", () => {
+    expect(extractFaq(md)).toEqual([
+      { q: "Is it really passive?", a: "No. It needs small upkeep." },
+      { q: "Second question?", a: "Line one. Line two." },
+    ]);
+  });
+  it("returns nothing without an FAQ section", () => {
+    expect(extractFaq("## Heading\n\n### Not a FAQ\n\nText")).toEqual([]);
+  });
+  it("adds FAQPage structured data to articles that have one", () => {
+    const a = parseArticle("faq-test", `---\ntitle: T\ndescription: D\ndate: 2026-01-05\nstatus: published\n---\n${md}`)!;
+    const html = renderArticle(a);
+    expect(html).toContain('"@type":"FAQPage"');
+    expect(html).toContain('"@type":"Article"');
   });
 });
