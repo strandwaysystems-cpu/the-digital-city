@@ -225,6 +225,10 @@ export default function Store() {
             <a href="/library" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
               Library
             </a>
+            {/* Plain <a>: /city is a standalone server-served page. */}
+            <a href="/city" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
+              City map
+            </a>
             <a href="/about" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
               About
             </a>

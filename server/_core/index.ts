@@ -10,6 +10,7 @@ import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { registerLibraryRoutes } from "../library";
 import { registerAgentRoutes } from "../agent";
+import { registerCityRoutes } from "../city";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -60,6 +61,8 @@ async function startServer() {
   // Accept: text/markdown requests before the page routes run.
   registerAgentRoutes(app);
   registerLibraryRoutes(app);
+  // The 3D city map is a standalone full-screen page, not a React route.
+  registerCityRoutes(app);
   // development mode uses Vite, production mode uses static files
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);

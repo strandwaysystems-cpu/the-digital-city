@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Digital City — City map</title>
+<meta name="description" content="Explore the five districts of the internet economy in an interactive 3D city. Click any district to see how money moves there and what owners build.">
+<link rel="canonical" href="https://buildyourdigitalcity.com/city">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Digital City — City map">
+<meta property="og:description" content="Explore the five districts of the internet economy in an interactive 3D city. Click any district to see how money moves there and what owners build.">
+<meta property="og:url" content="https://buildyourdigitalcity.com/city">
+<meta property="og:site_name" content="The Digital City">
+<meta property="og:image" content="https://buildyourdigitalcity.com/logo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0a0a1a">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<!-- Privacy-friendly analytics by Plausible (same snippet as the rest of the site) -->
+<script async src="https://plausible.io/js/pa-lUF9I1wrozIwHwXa0nbEE.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.18/500.css">
+<style>
+:root{color-scheme:dark;--bg:#0a0a1a;--card:#11142a;--line:rgba(255,255,255,.09);--ink:#edeef2;--mute:#9a9caa;--cy:#00dfe1;--mg:#d866f1;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="dc">
+<canvas id="cv" aria-hidden="true"></canvas>
+
+<style>
+#dc{position:relative;height:100%;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#121633 0%,var(--bg) 60%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px max(20px,env(safe-area-inset-left,0px)) 0;pointer-events:none;transition:right .35s ease}
+.k{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0}
+.k b{color:var(--cy);font-weight:500}
+.top a.home{display:inline-block;margin:-6px 0 6px;padding:6px 0;text-decoration:none;text-transform:none;letter-spacing:.04em;pointer-events:auto;transition:color .2s}
+.top a.home:hover{color:var(--ink)}
+.top h1{font:800 clamp(26px,3.4vw,40px)/1.05 var(--sans);letter-spacing:-.02em;margin:8px 0 6px}
+.top p.hint{margin:0;color:var(--mute);font-size:15px;max-width:34ch}
+.top .k.r{text-align:right;white-space:nowrap}
+@media (min-width:701px){#dc.open .top{right:min(440px,100%)}}
+@media (max-width:700px){#dc.open .top{opacity:0}#dc.open .top a.home{pointer-events:none}}
+.top{z-index:2}
+@media (max-width:700px){.top .k.r{display:none}.top h1{font-size:26px}.top p.hint{font-size:14px}}
+</style>
+<header class="top">
+  <div>
+    <a class="k home" href="/">← buildyourdigitalcity.com</a>
+    <p class="k">The Digital City <b>·</b> City map</p>
+    <h1>Walk the five districts</h1>
+    <p class="hint">Drag to look around, scroll or pinch to zoom, and click a district to step inside.</p>
+  </div>
+  <p class="k r">5 districts <b>·</b> 1 plaza</p>
+</header>
+
+<style>
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:rgba(10,10,26,.78);font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:opacity .25s,border-color .2s,background .2s;will-change:transform}
+.lbl i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.lbl span{color:var(--mute)}
+.lbl:hover,.lbl.hov{border-color:var(--c);background:rgba(17,20,42,.95)}
+.lbl.off{opacity:0;pointer-events:none}
+.lbl.dim{opacity:.35}
+</style>
+<div id="labels"></div>
+
+<style>
+.dock{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:14px 16px max(16px,env(safe-area-inset-bottom,0px));overflow-x:auto;scrollbar-width:none;transition:right .35s ease}
+.dock::-webkit-scrollbar{display:none}
+.dock button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(17,20,42,.86);font-size:14px;font-weight:600;transition:border-color .2s,background .2s}
+.dock button i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.dock button:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.dock button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,#11142a)}
+#dc.open .dock{right:min(440px,100%)}
+@media (max-width:700px){.dock{justify-content:flex-start}#dc.open .dock{opacity:0;pointer-events:none}}
+</style>
+<nav class="dock" id="dock" aria-label="Districts"></nav>
+
+<style>
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:#0d1026f5;border-left:1px solid var(--line);transform:translateX(102%);transition:transform .4s cubic-bezier(.2,.7,.2,1);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+#dc.open #panel{transform:none}
+.ph{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px 12px;background:#0d1026}
+.ph .k{color:var(--c,var(--cy))}
+#close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:22px;line-height:1;flex:none}
+#close:hover{border-color:var(--mute)}
+.pb{padding:0 20px 28px}
+.pb h2{font:800 clamp(26px,3vw,32px)/1.08 var(--sans);letter-spacing:-.02em;margin:2px 0 8px;outline:none}
+.pb .line{margin:0 0 20px;color:var(--c,var(--cy));font-size:17px;font-weight:600}
+.pb h3{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:22px 0 6px}
+.pb p{margin:0;font-size:16px;color:#d6d8e0}
+.ro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:22px}
+.ro div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ro b{display:block;font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.ro .r b{color:var(--mute)}
+.ro .o{border-color:color-mix(in srgb,var(--c,var(--cy)) 45%,transparent)}
+.ro .o b{color:var(--c,var(--cy))}
+.ro p{font-size:15px;line-height:1.5}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:8px 0 0}
+.tags li{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.cta{display:block;margin-top:26px;padding:16px 18px;border-radius:14px;background:var(--c,var(--cy));color:#0a0a1a;text-decoration:none;font-weight:800;font-size:17px;line-height:1.25}
+.cta span{display:block;font-weight:600;font-size:14px;opacity:.8;margin-top:3px}
+.cta:hover{filter:brightness(1.08)}
+.sub{display:inline-block;margin-top:14px;color:var(--mute);font-size:15px;text-underline-offset:3px}
+.sub:hover{color:var(--ink)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.pn button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:14px;color:var(--mute);text-align:left}
+.pn button:last-child{text-align:right}
+.pn button:hover{color:var(--ink);border-color:var(--mute)}
+@media (max-width:700px){
+  #panel{top:auto;height:60%;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(102%)}
+  .ph{border-radius:20px 20px 0 0}
+  .ph::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(255,255,255,.18)}
+  .ro{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<aside id="panel" aria-live="polite" aria-label="District details">
+  <div class="ph"><p class="k" id="pk"></p><button id="close" aria-label="Back to the whole city">×</button></div>
+  <div class="pb" id="pb"></div>
+</aside>
+
+<style>
+#load{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .6s}
+#load p{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+#dc.ready #load{opacity:0}
+#nogl{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));text-align:center;color:var(--mute)}
+#dc.nogl #nogl{display:block}#dc.nogl #load{display:none}
+</style>
+<div id="load"><p id="loadt">Building the city…</p></div>
+<p id="nogl">The 3D view can't run in this browser. The district buttons below still open every district.</p>
+
+</div>
+
+<script>
+{
+const D=[
+ {id:'ai',n:'01',c:'#00dfe1',tiny:'AI & Automation',name:'The Intelligent & Autonomous District',line:'AI and automation that work without you.',
+  what:'The newest construction in the city. Models, agents and automations, plus every tool built on top of them. Most of these lots were empty a few years ago.',
+  money:'Businesses pay to swap hours for systems: monthly subscriptions, usage fees, and setup work for people who would rather not build it themselves.',
+  renter:'Opens a chat, gets an answer, closes the tab. The work lives in someone else\'s window and starts from zero tomorrow.',
+  owner:'Keeps the prompts, workflows and automations that run every week. The system improves each time it\'s used, and it belongs to them.',
+  own:['Prompt kits','Automation templates','AI micro-tools','Done-for-you setups']},
+ {id:'media',n:'02',c:'#d866f1',tiny:'Media',name:'The Attention & Media District',line:'Audiences, content, and owned distribution.',
+  what:'Where attention is the currency. Search, feeds, video, podcasts and newsletters all compete for the same few hours of someone\'s day.',
+  money:'Ads, sponsorships and affiliate commissions pay for attention. Products sold to an audience that already trusts you pay best of all.',
+  renter:'Posts to a feed they don\'t control. When the algorithm shifts, the reach disappears and there is nothing left to show for it.',
+  owner:'Owns the website, the content library and the list. Social platforms send people in; the property keeps them.',
+  own:['Content sites','Newsletters','Affiliate guides','Media brands']},
+ {id:'commerce',n:'03',c:'#ffb547',tiny:'Commerce',name:'The E-Commerce & Retail District',line:'Selling products at internet scale.',
+  what:'The shopping streets: storefronts, marketplaces, print-on-demand and digital downloads. Shelf space is nearly free here. Being found is not.',
+  money:'Margin on every sale. Physical goods carry stock and shipping; a digital product sells the same file a thousand times.',
+  renter:'Buys whatever the feed puts in front of them, or sells on one marketplace and lives by its rules and fees.',
+  owner:'Owns the product and the listing, and sells across several storefronts. Big marketplaces are fine. Depending on only one isn\'t.',
+  own:['Digital products','Ebooks and KDP','Print-on-demand','Niche stores']},
+ {id:'finance',n:'04',c:'#4ef0a6',tiny:'Finance',name:'The Financial & Fintech District',line:'The money layer underneath everything.',
+  what:'Payments, banking, investing and lending. Every transaction in every other district passes through here on its way somewhere else.',
+  money:'A small cut of each movement of money: processing fees, interest and spreads. Tiny per transaction, enormous in total.',
+  renter:'Pays the fees without noticing them, and leaves what the other districts earn sitting idle.',
+  owner:'Understands the rails well enough to build on them, and decides on purpose where the income from every other district goes next.',
+  own:['Comparison sites','Calculators','Money education','Finance affiliate guides']},
+ {id:'software',n:'05',c:'#7b93ff',tiny:'Software',name:'The Software & Enterprise District',line:'Tools businesses pay to keep.',
+  what:'The infrastructure layer: SaaS, hosting, developer tools and the business software every other district runs on.',
+  money:'Recurring subscriptions. Once a tool is part of how a business runs, switching hurts, so the payments keep coming.',
+  renter:'Stacks up monthly subscriptions and pays for every tool, forever.',
+  owner:'Builds the small tool, template or directory other businesses rely on, or earns a recurring referral on software they already recommend.',
+  own:['Micro-SaaS','Templates','Software directories','Review sites']}
+];
+const P={id:'plaza',c:'#00dfe1',tiny:'The Plaza',name:'The Plaza',line:'Where every road in the city starts.',
+  what:'Five districts, one rule. In every one of them, renters pay to be there and owners get paid.',
+  money:'The glowing lot in the middle is empty on purpose. It\'s yours. The question is which district you build toward first, and what you own when you get there.'};
+const L={sel:'https://buildyourdigitalcity.gumroad.com/l/district-selector',book:'https://buildyourdigitalcity.gumroad.com/l/e-book',ovr:'https://buildyourdigitalcity.gumroad.com/l/owner-vs-renter'};
+window.DC_DATA={D,P};
+
+const root=document.getElementById('dc'),dock=document.getElementById('dock'),pb=document.getElementById('pb'),pk=document.getElementById('pk'),panel=document.getElementById('panel');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+dock.innerHTML=D.map(d=>`<button id="go-${d.id}" data-id="${d.id}" aria-pressed="false" style="--c:${d.c}"><i></i>${esc(d.tiny)}</button>`).join('')+
+ `<button id="go-plaza" data-id="plaza" aria-pressed="false" style="--c:#edeef2"><i></i>Plaza</button>`;
+
+function body(d){
+  if(d.id==='plaza') return `<h2 id="ph" tabindex="-1">${esc(d.name)}</h2><p class="line">${esc(d.line)}</p>
+   <h3>The rule</h3><p>${esc(d.what)}</p><h3>The empty lot</h3><p>${esc(d.money)}</p>
+   <a class="cta" href="${L.ovr}" target="_blank" rel="noopener">See where you stand today<span>Owner vs. Renter Self-Assessment · $12</span></a>
+   <a class="sub" href="${L.book}" target="_blank" rel="noopener">Read the full map in The Digital City e-book →</a>
+   <div class="pn"><button data-go="software">← ${esc(D[4].tiny)}</button><button data-go="ai">${esc(D[0].tiny)} →</button></div>`;
+  const i=D.indexOf(d),pv=D[(i+4)%5],nx=D[(i+1)%5];
+  return `<h2 id="ph" tabindex="-1">${esc(d.name)}</h2><p class="line">${esc(d.line)}</p>
+   <h3>What happens here</h3><p>${esc(d.what)}</p>
+   <h3>How money moves</h3><p>${esc(d.money)}</p>
+   <div class="ro"><div class="r"><b>Renter</b><p>${esc(d.renter)}</p></div><div class="o"><b>Owner</b><p>${esc(d.owner)}</p></div></div>
+   <h3>What you can own here</h3><ul class="tags">${d.own.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+   <a class="cta" href="${L.sel}" target="_blank" rel="noopener">Find the district that fits you<span>District Selector Worksheet · $7</span></a>
+   <a class="sub" href="${L.book}" target="_blank" rel="noopener">Read the full map in The Digital City e-book →</a>
+   <div class="pn"><button data-go="${pv.id}">← ${esc(pv.tiny)}</button><button data-go="${nx.id}">${esc(nx.tiny)} →</button></div>`;
+}
+function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
+function open(id){
+  const d=id==='plaza'?P:D.find(x=>x.id===id);
+  if(!d) return close();
+  window.dcSel=id;
+  panel.style.setProperty('--c',d.c);
+  pk.textContent=id==='plaza'?'City centre':`District ${d.n} of 05`;
+  pb.innerHTML=body(d);panel.scrollTop=0;
+  root.classList.add('open');
+  dock.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  setHash(id);
+  dispatchEvent(new CustomEvent('dc:select',{detail:id}));
+  document.getElementById('ph').focus({preventScroll:true});
+}
+function close(){
+  window.dcSel=null;root.classList.remove('open');
+  dock.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  setHash('');dispatchEvent(new CustomEvent('dc:select',{detail:null}));
+}
+window.dcOpen=open;window.dcClose=close;
+dock.addEventListener('click',e=>{const b=e.target.closest('button');if(b)(window.dcSel===b.dataset.id?close():open(b.dataset.id))});
+pb.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go)});
+document.getElementById('close').addEventListener('click',close);
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&window.dcSel)close();
+  if(window.dcSel&&window.dcSel!=='plaza'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.closest('input,textarea')){
+    const i=D.findIndex(d=>d.id===window.dcSel);open(D[(i+(e.key==='ArrowRight'?1:4))%5].id);
+  }
+});
+const h=location.hash.slice(1);
+if(h&&(h==='plaza'||D.some(d=>d.id===h)))open(h);
+setTimeout(()=>{if(!root.classList.contains('ready')&&!root.classList.contains('nogl'))document.getElementById('loadt').textContent='Still loading the 3D view… the district buttons below work now.'},9000);
+}
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+{
+const root=document.getElementById('dc'),cv=document.getElementById('cv')||(()=>{const c=document.createElement('canvas');c.id='cv';c.tabIndex=-1;c.setAttribute('aria-hidden','true');root.prepend(c);return c})();
+const labelsEl=document.getElementById('labels');
+const {D,P}=window.DC_DATA;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still=/[?&]still\b/.test(location.search);
+
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}
+catch(err){root.classList.add('nogl');throw err}
+renderer.setClearColor('#0a0a1a',1);
+
+/* ---------- helpers ---------- */
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=30, TAU=Math.PI*2;
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2('#0a0a1a',0.005);
+const camera=new THREE.PerspectiveCamera(38,1,0.5,700);
+
+function winTex(seed,lit){
+  const c=document.createElement('canvas');c.width=128;c.height=256;const g=c.getContext('2d');const r=rng(seed);
+  g.fillStyle='#000';g.fillRect(0,0,128,256);
+  for(let y=0;y<16;y++)for(let x=0;x<8;x++){
+    const on=r()<lit,a=on?0.5+r()*0.5:(r()<0.3?0.07:0);if(!a)continue;
+    g.fillStyle=`rgba(255,255,255,${a.toFixed(2)})`;g.fillRect(x*16+4,y*16+4,8,9);
+  }
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+function gradTex(){
+  const c=document.createElement('canvas');c.width=4;c.height=128;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,'#000');gr.addColorStop(1,'#fff');g.fillStyle=gr;g.fillRect(0,0,4,128);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+function barTex(seed){
+  const c=document.createElement('canvas');c.width=64;c.height=128;const g=c.getContext('2d');const r=rng(seed);
+  g.fillStyle='#000';g.fillRect(0,0,64,128);
+  for(let y=6;y<122;y+=10){const w=14+r()*42;g.fillStyle=`rgba(255,255,255,${(0.35+r()*0.65).toFixed(2)})`;g.fillRect(6,y,w,5)}
+  const t=new THREE.CanvasTexture(c);t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+const grad=gradTex();
+const additive=(color,opacity,extra={})=>new THREE.MeshBasicMaterial({color,transparent:true,opacity,blending:THREE.AdditiveBlending,depthWrite:false,...extra});
+
+/* ---------- lights, ground, sky ---------- */
+scene.add(new THREE.HemisphereLight('#4a5aa0','#05050d',0.9));
+const moon=new THREE.DirectionalLight('#a8b8ff',1.2);moon.position.set(-40,90,50);scene.add(moon);
+
+const ground=new THREE.Mesh(new THREE.CircleGeometry(420,64),new THREE.MeshStandardMaterial({color:'#080818',roughness:1}));
+ground.rotation.x=-Math.PI/2;scene.add(ground);
+const grid=new THREE.GridHelper(840,210,'#00dfe1','#00dfe1');grid.material.transparent=true;grid.material.opacity=0.07;grid.material.depthWrite=false;grid.position.y=0.01;scene.add(grid);
+
+{
+  const n=700,pos=new Float32Array(n*3),r=rng(7);
+  for(let i=0;i<n;i++){const th=r()*TAU,ph=r()*1.2,rad=320;pos[i*3]=rad*Math.sin(ph)*Math.cos(th);pos[i*3+1]=40+rad*Math.cos(ph)*0.6;pos[i*3+2]=rad*Math.sin(ph)*Math.sin(th)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:'#c9d2ff',size:1.1,sizeAttenuation:true,transparent:true,opacity:0.7,fog:false})));
+}
+
+/* outer city: the rest of the internet, dim */
+{
+  const r=rng(99),n=520,tex=winTex(5,0.22);tex.repeat.set(1,1);
+  const m=new THREE.MeshStandardMaterial({color:'#0c0f24',emissive:'#5a6fc0',emissiveMap:tex,emissiveIntensity:0.55,roughness:0.8});
+  const inst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),m,n);const o=new THREE.Object3D();
+  for(let i=0;i<n;i++){
+    const a=r()*TAU,d=60+Math.pow(r(),0.8)*150,h=1+r()*r()*14,w=1.6+r()*3;
+    o.position.set(Math.cos(a)*d,h/2,Math.sin(a)*d);o.scale.set(w,h,1.6+r()*3);o.rotation.y=r()*Math.PI;o.updateMatrix();inst.setMatrixAt(i,o.matrix);
+  }
+  scene.add(inst);
+}
+
+/* ---------- districts ---------- */
+const anims=[], hits=[], districts=[];
+function hexRim(ri,ro){
+  const s=new THREE.Shape(),hole=new THREE.Path();
+  for(let k=0;k<6;k++){const t=k*Math.PI/3;const p=[ro*Math.sin(t),-ro*Math.cos(t)],q=[ri*Math.sin(t),-ri*Math.cos(t)];k?s.lineTo(...p):s.moveTo(...p);k?hole.lineTo(...q):hole.moveTo(...q)}
+  s.holes.push(hole);const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);return g;
+}
+function makeDistrict(d,i){
+  const a=-Math.PI/2+i*TAU/5,pos=new THREE.Vector3(Math.cos(a)*R,0,Math.sin(a)*R);
+  const g=new THREE.Group();g.position.copy(pos);scene.add(g);
+  const rand=rng(1000+i*37);
+  const col=new THREE.Color(d.c);
+  const dist={id:d.id,d,a,pos,group:g,mats:[],dim:1,dimT:1,hov:0,hovT:0,sel:0,top:0};
+  const reg=m=>{if(m.emissive)m.userData.b=m.emissiveIntensity;else m.userData.c=m.color.clone();dist.mats.push(m);return m};
+  const lit={ai:.5,media:.48,commerce:.38,finance:.42,software:.46}[d.id];
+  const tex=winTex(20+i,lit);
+  const side=reg(new THREE.MeshStandardMaterial({color:d.id==='finance'?'#121a34':'#0e1128',emissive:col,emissiveMap:tex,emissiveIntensity:d.id==='finance'?0.85:1.0,roughness:d.id==='finance'?0.35:0.7,metalness:d.id==='finance'?0.6:0.25}));
+  const roof=new THREE.MeshStandardMaterial({color:'#161a36',roughness:0.9});
+  const metal=new THREE.MeshStandardMaterial({color:'#1a1f40',roughness:0.4,metalness:0.7});
+  const glow=reg(new THREE.MeshBasicMaterial({color:col}));
+  const white=reg(new THREE.MeshBasicMaterial({color:new THREE.Color('#ffffff').lerp(col,0.35)}));
+
+  function box(w,h,dd,x,z,y0=0,mat=side){
+    const geo=new THREE.BoxGeometry(w,h,dd),uv=geo.attributes.uv,ext=[dd,dd,w,w,w,w];
+    for(let f=0;f<6;f++){if(f===2||f===3)continue;
+      const cu=Math.max(1,Math.round(ext[f]/0.6)),cvv=Math.max(1,Math.round(h/0.8)),ou=Math.floor(rand()*8)/8,ov=Math.floor(rand()*16)/16;
+      for(let k=f*4;k<f*4+4;k++)uv.setXY(k,uv.getX(k)*cu/8+ou,uv.getY(k)*cvv/16+ov);}
+    const m=new THREE.Mesh(geo,[mat,mat,roof,roof,mat,mat]);m.position.set(x,y0+h/2,z);g.add(m);
+    dist.top=Math.max(dist.top,y0+h);return m;
+  }
+  function cells(step,keep,jit=0.45){
+    const out=[],r=9.4;
+    for(let ix=-5;ix<=5;ix++)for(let iz=-5;iz<=5;iz++){
+      if(ix===0||iz===0)continue;
+      const x=ix*step-Math.sign(ix)*step*0.35,z=iz*step-Math.sign(iz)*step*0.35,dd=Math.hypot(x,z);
+      if(dd>r||dd<keep)continue;out.push([x+(rand()-.5)*jit,z+(rand()-.5)*jit,dd/r]);
+    }
+    return out;
+  }
+
+  /* platform */
+  const plat=new THREE.Mesh(new THREE.CylinderGeometry(13,13.4,0.6,6),new THREE.MeshStandardMaterial({color:'#0f1230',roughness:0.85}));
+  plat.position.y=0.3;g.add(plat);
+  const edge=reg(new THREE.LineBasicMaterial({color:col}));
+  const el=new THREE.LineSegments(new THREE.EdgesGeometry(plat.geometry),edge);el.position.y=0.3;g.add(el);
+  const rim=new THREE.Mesh(hexRim(13.4,15),additive(col,0.25));rim.position.y=0.03;g.add(rim);dist.rim=rim;
+  const pl=new THREE.PointLight(col,260,40,1.7);pl.position.set(0,9,0);g.add(pl);dist.light=pl;dist.lightB=260;
+
+  const Y=0.6;
+  if(d.id==='ai'){
+    for(const [x,z,t] of cells(2.9,3.6)){const w=1.3+rand()*0.8,h=3+(1-t)*9*(0.5+rand()*0.5)+rand()*2;box(w,h,w,x,z,Y);
+      if(rand()<0.35){const ant=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,2.2,4),metal);ant.position.set(x,Y+h+1.1,z);g.add(ant);const tip=new THREE.Mesh(new THREE.SphereGeometry(0.16,8,8),glow);tip.position.set(x,Y+h+2.25,z);g.add(tip)}}
+    const sp=new THREE.Mesh(new THREE.CylinderGeometry(0.35,2.2,20,6),metal);sp.position.y=Y+10;g.add(sp);
+    for(let k=0;k<5;k++){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.0-k*0.36,0.07,6,32),glow);ring.rotation.x=Math.PI/2;ring.position.y=Y+2+k*3.8;g.add(ring)}
+    const core=new THREE.Group();core.position.y=Y+24;g.add(core);
+    const ico=new THREE.IcosahedronGeometry(2.4,0);
+    core.add(new THREE.LineSegments(new THREE.EdgesGeometry(ico),edge));
+    core.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,1),white));
+    const halo=new THREE.Mesh(new THREE.SphereGeometry(3.4,24,16),additive(col,0.08));core.add(halo);
+    dist.top=Math.max(dist.top,Y+27);
+    const drones=[];for(let k=0;k<9;k++){const m=new THREE.Mesh(new THREE.OctahedronGeometry(0.28),white);g.add(m);drones.push({m,r:4.5+rand()*4,h:Y+13+rand()*9,s:(0.3+rand()*0.5)*(rand()<.5?-1:1),p:rand()*TAU})}
+    anims.push((t)=>{core.rotation.y=t*0.45;core.rotation.x=Math.sin(t*0.3)*0.3;core.position.y=Y+24+Math.sin(t*1.2)*0.4;halo.material.opacity=(0.06+0.04*Math.sin(t*2))*dist.dim;
+      for(const q of drones){const p=q.p+t*q.s;q.m.position.set(Math.cos(p)*q.r,q.h+Math.sin(t*1.5+q.p)*0.5,Math.sin(p)*q.r);q.m.rotation.y=t*2}});
+  }
+  if(d.id==='media'){
+    const boards=[];
+    for(const [x,z,t] of cells(2.9,3.8)){const w=1.6+rand()*1.0,dd=1.6+rand()*1.0,h=2.4+(1-t)*5.5*(0.5+rand()*0.5)+rand()*1.5;const m=box(w,h,dd,x,z,Y);
+      if(rand()<0.32){const bt=barTex(50+boards.length),bm=reg(new THREE.MeshBasicMaterial({color:col,map:bt})),onX=Math.abs(x)>Math.abs(z);
+        const b=new THREE.Mesh(new THREE.PlaneGeometry((onX?dd:w)*0.88,Math.min(2.2,h*0.5)),bm);
+        if(onX){b.position.set(x+Math.sign(x)*(w/2+0.04),Y+h*0.68,z);b.rotation.y=Math.sign(x)*Math.PI/2}
+        else{b.position.set(x,Y+h*0.68,z+Math.sign(z)*(dd/2+0.04));b.rotation.y=z>0?0:Math.PI}
+        g.add(b);boards.push({bt,s:0.15+rand()*0.3})}}
+    const tw=new THREE.Mesh(new THREE.CylinderGeometry(0.35,2.4,18,4,6,true),reg(new THREE.MeshBasicMaterial({color:col,wireframe:true})));tw.position.y=Y+9;g.add(tw);
+    const coreT=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.6,18,6),metal);coreT.position.y=Y+9;g.add(coreT);
+    const mast=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,4,4),metal);mast.position.y=Y+20;g.add(mast);
+    const bead=new THREE.Mesh(new THREE.SphereGeometry(0.5,12,12),white);bead.position.y=Y+22.2;g.add(bead);
+    const dish=new THREE.Mesh(new THREE.SphereGeometry(1.4,20,10,0,TAU,0,Math.PI/3),metal);dish.position.set(0,Y+14,0);dish.rotation.x=Math.PI*0.6;g.add(dish);
+    dist.top=Math.max(dist.top,Y+23);
+    const rings=[];for(let k=0;k<3;k++){const m=new THREE.Mesh(new THREE.RingGeometry(0.85,1.05,48),additive(col,0.6,{side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.y=Y+22.2;g.add(m);rings.push(m)}
+    anims.push((t,dt)=>{rings.forEach((m,k)=>{const ph=(t*0.35+k/3)%1;m.scale.setScalar(1+ph*11);m.material.opacity=(1-ph)*0.75*dist.dim});
+      bead.scale.setScalar(1+0.25*Math.sin(t*4));for(const b of boards)b.bt.offset.y=(b.bt.offset.y+dt*b.s)%1});
+  }
+  if(d.id==='commerce'){
+    for(const [x,z,t] of cells(3.5,4.6,0.3)){const w=2.3+rand()*0.9,dd=2.1+rand()*0.9,h=1.3+rand()*2.4;box(w,h,dd,x,z,Y);
+      if(rand()<0.5){box(0.7,0.5,0.7,x+(rand()-.5)*w*0.5,z+(rand()-.5)*dd*0.5,Y+h,metal)}}
+    box(7,2,4.4,0,0,Y);
+    const vault=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,7,24,1,true),side);vault.rotation.z=Math.PI/2;vault.position.y=Y+2;g.add(vault);
+    const capG=new THREE.CircleGeometry(2.2,24);for(const sx of[-1,1]){const cap=new THREE.Mesh(capG,glow);cap.position.set(sx*3.5,Y+2,0);cap.rotation.y=sx*Math.PI/2;cap.scale.setScalar(0.96);g.add(cap)}
+    const sign=new THREE.Mesh(new THREE.BoxGeometry(4.4,0.5,0.1),glow);sign.position.set(0,Y+1.4,2.26);g.add(sign);
+    dist.top=Math.max(dist.top,Y+9);
+    const pkgs=[],pg=new THREE.BoxGeometry(0.5,0.5,0.5);
+    const loop=new THREE.Mesh(new THREE.TorusGeometry(5,0.06,6,64),reg(new THREE.MeshBasicMaterial({color:col.clone().multiplyScalar(0.6)})));loop.rotation.x=Math.PI/2;loop.scale.set(1.15,0.75,1);loop.position.y=Y+0.08;g.add(loop);
+    for(let k=0;k<14;k++){const m=new THREE.Mesh(pg,k%3?white:glow);g.add(m);pkgs.push({m,p:k/14})}
+    anims.push((t)=>{for(const q of pkgs){const p=(q.p+t*0.05)*TAU;q.m.position.set(Math.cos(p)*5*1.15,Y+0.35,Math.sin(p)*5*0.75);q.m.rotation.y=-p}});
+  }
+  if(d.id==='finance'){
+    for(const [x,z,t] of cells(3.1,4.2)){const w=1.8+rand()*0.9,h=6+(1-t)*11*(0.5+rand()*0.5)+rand()*3;
+      if(h>11&&rand()<0.6){box(w,h*0.65,w,x,z,Y);box(w*0.7,h*0.35,w*0.7,x,z,Y+h*0.65)}else box(w,h,w,x,z,Y)}
+    box(4,15,4,0,0,Y);box(3,7,3,0,0,Y+15);box(2,4,2,0,0,Y+22);
+    const crown=new THREE.Mesh(new THREE.BoxGeometry(2.05,0.25,2.05),glow);crown.position.y=Y+26.1;g.add(crown);
+    const band1=new THREE.Mesh(new THREE.BoxGeometry(4.1,0.2,4.1),glow);band1.position.y=Y+15;g.add(band1);
+    const band2=new THREE.Mesh(new THREE.BoxGeometry(3.1,0.2,3.1),glow);band2.position.y=Y+22;g.add(band2);
+    const sp=new THREE.Mesh(new THREE.ConeGeometry(0.3,4,6),metal);sp.position.y=Y+28.2;g.add(sp);
+    dist.top=Math.max(dist.top,Y+30);
+    const coins=[],cg=new THREE.CylinderGeometry(0.55,0.55,0.14,20);
+    for(let k=0;k<12;k++){const m=new THREE.Mesh(cg,additive(col,0.9));m.rotation.x=Math.PI/2;g.add(m);coins.push({m,p:k/12,a:rand()*TAU,r:3.2+rand()*1.6})}
+    anims.push((t)=>{for(const q of coins){const ph=(q.p+t*0.07)%1,a=q.a+ph*3;q.m.position.set(Math.cos(a)*q.r,Y+1+ph*20,Math.sin(a)*q.r);q.m.rotation.z=t*2+q.a;q.m.material.opacity=Math.sin(ph*Math.PI)*0.95*dist.dim}});
+  }
+  if(d.id==='software'){
+    for(const [x,z,t] of cells(2.7,4.4,0)){const n=1+Math.floor(rand()*(1+(1-t)*5)),s=1.8;for(let k=0;k<n;k++)box(s,1.05,s,x,z,Y+k*1.3)}
+    const dome=new THREE.Mesh(new THREE.SphereGeometry(3.6,32,16,0,TAU,0,Math.PI/2),metal);dome.position.y=Y;g.add(dome);
+    const domeW=new THREE.Mesh(new THREE.SphereGeometry(3.66,16,8,0,TAU,0,Math.PI/2),reg(new THREE.MeshBasicMaterial({color:col,wireframe:true})));domeW.position.y=Y;g.add(domeW);
+    const cloud=new THREE.Group();cloud.position.y=Y+12;g.add(cloud);
+    for(const [cx,cy,cr] of[[0,0,1.6],[1.6,-0.3,1.2],[-1.6,-0.3,1.2],[0.8,0.7,1.1],[-0.8,0.6,1]]){const s=new THREE.Mesh(new THREE.SphereGeometry(cr,16,12),additive(col,0.16));s.position.set(cx,cy,0);cloud.add(s)}
+    const cl=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.4,1)),edge);cl.scale.set(1.5,0.7,1);cloud.add(cl);
+    dist.top=Math.max(dist.top,Y+14);
+    const pk=[],pg=new THREE.BoxGeometry(0.32,0.32,0.32);
+    for(let c=0;c<3;c++)for(let k=0;k<5;k++){const m=new THREE.Mesh(pg,white);g.add(m);pk.push({m,c,p:k/5})}
+    anims.push((t)=>{cloud.position.y=Y+12+Math.sin(t*0.8)*0.5;cloud.rotation.y=t*0.15;
+      for(const q of pk){const ph=(q.p+t*0.25)%1,a=q.c*TAU/3;q.m.position.set(Math.cos(a)*1.2,Y+3.6+ph*7.5,Math.sin(a)*1.2);q.m.scale.setScalar(Math.sin(ph*Math.PI)*1.2+0.01)}});
+  }
+
+  const hit=new THREE.Mesh(new THREE.CylinderGeometry(14,14,34,12),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));
+  hit.position.y=17;hit.userData.id=d.id;g.add(hit);hits.push(hit);
+  dist.anchor=new THREE.Vector3(pos.x,dist.top+2.5,pos.z);
+  districts.push(dist);return dist;
+}
+D.forEach(makeDistrict);
+
+/* ---------- plaza ---------- */
+const plaza={id:'plaza',pos:new THREE.Vector3(),a:Math.PI/2,dim:1,dimT:1,hov:0,hovT:0,mats:[]};
+{
+  const g=new THREE.Group();scene.add(g);const cy=new THREE.Color('#00dfe1');
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(7,7.4,0.8,64),new THREE.MeshStandardMaterial({color:'#11143a',roughness:0.8}));base.position.y=0.4;g.add(base);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(7.05,0.06,6,96),new THREE.MeshBasicMaterial({color:'#9aa3ff'}));ring.rotation.x=Math.PI/2;ring.position.y=0.8;g.add(ring);
+  const rim=new THREE.Mesh(new THREE.RingGeometry(7.4,8.8,96),additive('#7b93ff',0.18,{side:THREE.DoubleSide}));rim.rotation.x=-Math.PI/2;rim.position.y=0.03;g.add(rim);plaza.rim=rim;
+  const lotG=new THREE.EdgesGeometry(new THREE.BoxGeometry(4.2,0.02,4.2));
+  const lotM=new THREE.LineDashedMaterial({color:cy,dashSize:0.5,gapSize:0.3});const lot=new THREE.LineSegments(lotG,lotM);lot.computeLineDistances();lot.position.y=0.84;g.add(lot);
+  const lotF=new THREE.Mesh(new THREE.PlaneGeometry(4.2,4.2),additive(cy,0.12));lotF.rotation.x=-Math.PI/2;lotF.position.y=0.83;g.add(lotF);
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(1.4,2.1,46,32,1,true),additive(cy,0.5,{map:grad,side:THREE.DoubleSide}));beam.position.y=0.8+23;g.add(beam);
+  for(let k=0;k<5;k++){const a=-Math.PI/2+k*TAU/5;const post=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,1.6,6),new THREE.MeshBasicMaterial({color:D[k].c}));post.position.set(Math.cos(a)*6.1,1.6,Math.sin(a)*6.1);g.add(post)}
+  const pl=new THREE.PointLight('#00dfe1',120,26,1.8);pl.position.y=5;g.add(pl);
+  anims.push(t=>{beam.material.opacity=0.38+0.12*Math.sin(t*1.6);lotF.material.opacity=0.08+0.06*(0.5+0.5*Math.sin(t*2.2))});
+  const hit=new THREE.Mesh(new THREE.CylinderGeometry(8,8,12,24),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));hit.position.y=6;hit.userData.id='plaza';g.add(hit);hits.push(hit);
+  plaza.anchor=new THREE.Vector3(0,9,0);
+}
+
+/* ---------- roads + traffic ---------- */
+{
+  const roadM=new THREE.MeshStandardMaterial({color:'#11143a',roughness:0.95});
+  const pg=new THREE.BoxGeometry(0.22,0.16,0.55);
+  function road(a,b,ca,cb,n){
+    const dir=new THREE.Vector3().subVectors(b,a),len=dir.length();dir.normalize();
+    const perp=new THREE.Vector3(-dir.z,0,dir.x),mid=new THREE.Vector3().addVectors(a,b).multiplyScalar(0.5),ang=Math.atan2(dir.x,dir.z);
+    const r=new THREE.Mesh(new THREE.PlaneGeometry(2.6,len),roadM);r.rotation.x=-Math.PI/2;
+    const holder=new THREE.Group();holder.add(r);holder.position.set(mid.x,0.04,mid.z);holder.rotation.y=ang;scene.add(holder);
+    for(const s of[-1,1]){const ln=new THREE.Mesh(new THREE.PlaneGeometry(0.07,len),additive(s<0?ca:cb,0.5));ln.rotation.x=-Math.PI/2;ln.position.x=s*1.25;ln.position.y=0.01;holder.add(ln)}
+    const cars=[],mA=new THREE.MeshBasicMaterial({color:ca}),mB=new THREE.MeshBasicMaterial({color:cb});
+    for(let k=0;k<n;k++){const fw=k%2===0;const m=new THREE.Mesh(pg,fw?mB:mA);m.rotation.y=ang;scene.add(m);cars.push({m,p:k/n+Math.random()*0.04,fw,sp:0.06+Math.random()*0.04})}
+    anims.push(t=>{for(const c of cars){let ph=(c.p+t*c.sp*(14/len))%1;if(!c.fw)ph=1-ph;const lane=c.fw?0.55:-0.55;
+      c.m.position.set(a.x+(b.x-a.x)*ph+perp.x*lane,0.2,a.z+(b.z-a.z)*ph+perp.z*lane)}});
+  }
+  districts.forEach((d,i)=>{
+    const u=d.pos.clone().normalize();
+    road(u.clone().multiplyScalar(6.6),d.pos.clone().sub(u.clone().multiplyScalar(11.6)),'#edeef2',d.d.c,10);
+    const nb=districts[(i+1)%5],v=new THREE.Vector3().subVectors(nb.pos,d.pos).normalize();
+    road(d.pos.clone().add(v.clone().multiplyScalar(11.2)),nb.pos.clone().sub(v.clone().multiplyScalar(11.2)),d.d.c,nb.d.c,8);
+  });
+}
+
+/* ---------- labels ---------- */
+const all=[...districts,plaza];
+labelsEl.innerHTML=all.map(x=>{const d=x.id==='plaza'?P:x.d;return `<button class="lbl" data-id="${x.id}" style="--c:${d.c}">${x.id==='plaza'?'':`<i></i>`}${x.id==='plaza'?'':`<span>${d.n}</span>`}${d.tiny}</button>`}).join('');
+const lblEls={};labelsEl.querySelectorAll('.lbl').forEach(b=>{lblEls[b.dataset.id]=b;b.addEventListener('click',()=>window.dcSel===b.dataset.id?window.dcClose():window.dcOpen(b.dataset.id));
+  b.addEventListener('pointerenter',()=>setHover(b.dataset.id));b.addEventListener('pointerleave',()=>setHover(null))});
+
+/* ---------- camera rig ---------- */
+const cur={x:0,y:0,z:0,r:120,th:Math.PI/2,ph:0.95,ox:0,oy:0},want={...cur};
+let W=1,H=1,idle=0,hovered=null;
+function homeR(){return W/H<1?165:W/H<1.3?135:118}
+function wrapTo(target,from){let d=(target-from)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return from+d}
+function focus(id,snap){
+  const x=all.find(q=>q.id===id);
+  const wide=W>700,pw=Math.min(440,W);
+  if(!x){Object.assign(want,{x:0,y:4,z:0,r:homeR(),ph:0.92,ox:0,oy:0})}
+  else{
+    const isP=id==='plaza';
+    Object.assign(want,{x:x.pos.x,y:isP?3:9,z:x.pos.z,r:(isP?(W/H<1?95:72):(W/H<1?92:64)),ph:isP?0.9:1.0,th:wrapTo(isP?want.th:x.a,cur.th),
+      ox:wide?pw/2:0,oy:wide?0:H*0.26});
+  }
+  for(const q of all){q.dimT=(!id||id==='plaza'||q.id===id)?1:0.28}
+  for(const k in lblEls)lblEls[k].classList.toggle('off',!!id);
+  if(snap||reduce)Object.assign(cur,want);
+  idle=0;
+}
+addEventListener('dc:select',e=>focus(e.detail));
+
+/* ---------- input ---------- */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function pick(x,y){const r=cv.getBoundingClientRect();ndc.set((x-r.left)/r.width*2-1,-((y-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObjects(hits,false)[0];return h?h.object.userData.id:null}
+function setHover(id){hovered=id;for(const q of all)q.hovT=q.id===id?1:0;for(const k in lblEls)lblEls[k].classList.toggle('hov',k===id);cv.style.cursor=id?'pointer':'grab'}
+const ptrs=new Map();let downX=0,downY=0,moved=false,pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===1){downX=e.clientX;downY=e.clientY;moved=false}else moved=true;idle=0;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+cv.addEventListener('pointermove',e=>{
+  const p=ptrs.get(e.pointerId);
+  if(!p){if(e.pointerType==='mouse')setHover(pick(e.clientX,e.clientY));return}
+  if(ptrs.size===1){want.th+=(e.clientX-p.x)*0.0055;want.ph=Math.min(1.3,Math.max(0.35,want.ph-(e.clientY-p.y)*0.0045));if(Math.hypot(e.clientX-downX,e.clientY-downY)>6)moved=true}
+  p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()],dd=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)want.r=Math.min(190,Math.max(26,want.r*pinch/dd));pinch=dd}
+  idle=0;
+});
+function up(e){if(!ptrs.has(e.pointerId))return;const single=ptrs.size===1;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;
+  if(single&&!moved&&e.type==='pointerup'){const id=pick(e.clientX,e.clientY);if(id)(window.dcSel===id?window.dcClose():window.dcOpen(id));else if(window.dcSel)window.dcClose()}}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!ptrs.size)setHover(null)});
+cv.addEventListener('wheel',e=>{e.preventDefault();want.r=Math.min(190,Math.max(26,want.r*(1+Math.sign(e.deltaY)*Math.min(Math.abs(e.deltaY),120)*0.0012)));idle=0},{passive:false});
+
+/* ---------- render ---------- */
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),0.62,0.45,0.24);composer.addPass(bloom);
+composer.addPass(new OutputPass());
+function resize(){
+  W=Math.max(1,root.clientWidth);H=Math.max(1,root.clientHeight);
+  const dpr=Math.min(devicePixelRatio||1,W<700?1.5:2);
+  renderer.setPixelRatio(dpr);renderer.setSize(W,H,false);composer.setPixelRatio(dpr);composer.setSize(W,H);
+  camera.aspect=W/H;camera.fov=W/H<1?52:38;camera.updateProjectionMatrix();
+  focus(window.dcSel||null,false);
+}
+const ro=new ResizeObserver(()=>{resize();if(still)draw()});ro.observe(root);
+resize();focus(window.dcSel||null,true);
+
+let sim=0;const v=new THREE.Vector3();
+function step(dt){
+  sim+=reduce?0:dt;idle+=dt;
+  if(!window.dcSel&&idle>3&&!ptrs.size&&!reduce)want.th+=dt*0.05;
+  const k=1-Math.pow(0.0025,dt);
+  for(const key in want)cur[key]+=(want[key]-cur[key])*k;
+  for(const f of anims)f(sim,reduce?0:dt);
+  for(const q of all){
+    const kk=1-Math.pow(0.002,dt);
+    if(Math.abs(q.dimT-q.dim)>0.002){q.dim+=(q.dimT-q.dim)*kk;for(const m of q.mats){if(m.userData.b!==undefined)m.emissiveIntensity=m.userData.b*q.dim;else m.color.copy(m.userData.c).multiplyScalar(q.dim)}if(q.light)q.light.intensity=q.lightB*(0.35+0.65*q.dim)}
+    q.hov+=(q.hovT-q.hov)*kk;
+    const on=window.dcSel===q.id?1:0;
+    if(q.rim)q.rim.material.opacity=(0.18+0.32*q.hov+on*(0.3+0.15*Math.sin(sim*3)))*q.dim;
+  }
+}
+function draw(){
+  const s=Math.sin(cur.ph);
+  camera.position.set(cur.x+cur.r*s*Math.cos(cur.th),cur.y+cur.r*Math.cos(cur.ph),cur.z+cur.r*s*Math.sin(cur.th));
+  camera.lookAt(cur.x,cur.y,cur.z);
+  if(Math.abs(cur.ox)>0.5||Math.abs(cur.oy)>0.5)camera.setViewOffset(W,H,cur.ox,cur.oy,W,H);else camera.clearViewOffset();
+  scene.fog.density=0.52/Math.max(30,cur.r);
+  composer.render();
+  for(const q of all){v.copy(q.anchor).project(camera);const el=lblEls[q.id];
+    if(v.z>1||Math.abs(v.x)>1.2||Math.abs(v.y)>1.2){el.style.visibility='hidden';continue}
+    el.style.visibility='';el.style.transform=`translate(${((v.x+1)/2*W).toFixed(1)}px,${((1-v.y)/2*H).toFixed(1)}px) translate(-50%,-100%)`}
+}
+let last=performance.now(),running=true,raf=0;
+function frame(now){raf=0;const dt=Math.min(0.05,(now-last)/1000);last=now;step(dt);draw();if(running)raf=requestAnimationFrame(frame)}
+function play(on){running=on;if(on&&!raf&&!still){last=performance.now();raf=requestAnimationFrame(frame)}}
+document.addEventListener('visibilitychange',()=>play(!document.hidden));
+new IntersectionObserver(es=>play(es[0].isIntersecting&&!document.hidden)).observe(root);
+window.dcFrame=(n=1,dt=1/60)=>{for(let i=0;i<n;i++)step(dt);draw()};
+draw();root.classList.add('ready');window.dcReady=true;
+if(!still)play(true);
+}
+</script>
+</body>
+</html>

@@ -321,6 +321,7 @@ const linkList = (items: [string, string][]) =>
 
 const SITE_LINKS: [string, string][] = [
   ["The Library", "/library"],
+  ["City map", "/city"],
   ["Store", "/store"],
   ["About", "/about"],
   ["Contact", "/contact"],

@@ -397,6 +397,7 @@ ${opts.jsonLd ? jsonLdScript(opts.jsonLd) : ""}
   <a class="brand" href="/" aria-label="The Digital City home"><img src="/logo.jpg" alt=""><span>The Digital City</span></a>
   <div class="links">
     <a${!opts.nav || opts.nav === "library" ? ' class="on"' : ""} href="/library">Library</a>
+    <a class="hide-sm" href="/city">City map</a>
     <a class="hide-sm${opts.nav === "about" ? " on" : ""}" href="/about">About</a>
     <a class="hide-sm" href="/store">Store</a>
     <a class="btn" href="/#subscribe">Get Started</a>
@@ -597,7 +598,7 @@ ${cards}
 
 // ─── robots.txt + sitemap.xml ─────────────────────────────────────────────────
 
-const STATIC_PAGES = ["/", "/store", "/library", "/about", "/contact", "/privacy", "/terms"];
+const STATIC_PAGES = ["/", "/store", "/library", "/city", "/about", "/contact", "/privacy", "/terms"];
 
 export function renderSitemap(articles: Article[]): string {
   const urls = [

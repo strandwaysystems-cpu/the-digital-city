@@ -185,6 +185,10 @@ function NavBar() {
           <a href="/library" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
             Library
           </a>
+          {/* Plain <a>: /city is a standalone server-served page. */}
+          <a href="/city" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
+            City map
+          </a>
           {/* Plain <a>: /about is server-rendered, not a client route. */}
           <a href="/about" className="text-xs text-white/40 hover:text-white/90 transition-colors hidden sm:block font-medium tracking-wide uppercase">
             About
@@ -410,6 +414,7 @@ function DistrictsSection() {
   const districts = [
     {
       num: "01",
+      id: "ai",
       icon: Cpu,
       name: "The Intelligent & Autonomous District",
       tagline: "AI and automation that work without you.",
@@ -418,6 +423,7 @@ function DistrictsSection() {
     },
     {
       num: "02",
+      id: "media",
       icon: Radio,
       name: "The Attention & Media District",
       tagline: "Audiences, content, and owned distribution.",
@@ -426,6 +432,7 @@ function DistrictsSection() {
     },
     {
       num: "03",
+      id: "commerce",
       icon: ShoppingCart,
       name: "The E-Commerce & Retail District",
       tagline: "Selling products at internet scale.",
@@ -434,6 +441,7 @@ function DistrictsSection() {
     },
     {
       num: "04",
+      id: "finance",
       icon: Landmark,
       name: "The Financial & Fintech District",
       tagline: "The money layer underneath everything.",
@@ -442,6 +450,7 @@ function DistrictsSection() {
     },
     {
       num: "05",
+      id: "software",
       icon: Code2,
       name: "The Software & Enterprise District",
       tagline: "Tools businesses pay to keep.",
@@ -473,10 +482,12 @@ function DistrictsSection() {
           {/* District cards */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {districts.map((d, i) => (
-              <motion.div
+              <motion.a
                 key={d.num}
+                href={`/city#${d.id}`}
+                aria-label={`${d.name}: explore it in the 3D city map`}
                 variants={scaleIn}
-                className={`glass-card p-8 relative overflow-hidden ${i === 4 ? "sm:col-span-2 lg:col-span-1" : ""}`}
+                className={`glass-card p-8 relative overflow-hidden block transition-colors hover:border-cyan-400/40 ${i === 4 ? "sm:col-span-2 lg:col-span-1" : ""}`}
               >
                 <div className={`absolute inset-0 bg-gradient-to-br ${d.color} opacity-50`} />
                 <div className="relative">
@@ -491,9 +502,16 @@ function DistrictsSection() {
                     {d.tagline}
                   </p>
                 </div>
-              </motion.div>
+              </motion.a>
             ))}
           </div>
+
+          {/* Plain <a>: /city is a standalone server-served page, not a client route. */}
+          <motion.div variants={fadeUp} className="text-center mt-12">
+            <a href="/city" className="btn-ghost inline-flex items-center gap-2 px-8 py-3 text-sm font-semibold">
+              Explore the city in 3D →
+            </a>
+          </motion.div>
         </motion.div>
       </div>
     </section>
