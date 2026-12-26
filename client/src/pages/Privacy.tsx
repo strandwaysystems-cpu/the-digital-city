@@ -40,7 +40,7 @@ export default function Privacy() {
           <h1 className="text-4xl font-extrabold text-white mb-2 tracking-tight">
             Privacy <span className="text-glow-cyan">Policy</span>
           </h1>
-          <p className="text-white/40 text-sm mb-12">Last updated: December 1, 2026</p>
+          <p className="text-white/40 text-sm mb-12">Last updated: December 26, 2026</p>
 
           <div className="space-y-10 text-white/70 leading-relaxed text-[15px]">
             {/* Introduction */}
@@ -124,7 +124,7 @@ export default function Privacy() {
               <p className="mb-4">We do not sell your personal data. We share information only with the following categories of service providers:</p>
               <ul className="list-disc list-inside space-y-2 ml-2">
                 <li><span className="text-white/90 font-medium">Gumroad:</span> Payment processing and digital product delivery</li>
-                <li><span className="text-white/90 font-medium">Kit (kit.com):</span> Email newsletter delivery (when you subscribe)</li>
+                <li><span className="text-white/90 font-medium">Hostinger Reach (hostinger.com):</span> Email newsletter signup and delivery (when you subscribe)</li>
                 <li><span className="text-white/90 font-medium">Cloud Infrastructure:</span> Hosting and content delivery</li>
                 <li><span className="text-white/90 font-medium">Analytics:</span> Aggregated, anonymized usage data for site improvement</li>
               </ul>
