@@ -332,6 +332,14 @@ document.querySelectorAll('[data-reach-form]').forEach(function(el){
 });
 `;
 
+/** Same Plausible snippet as client/index.html: these pages don't go through the React app. */
+const PLAUSIBLE_SNIPPET = `<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-lUF9I1wrozIwHwXa0nbEE.js"></script>
+<script>
+window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+plausible.init()
+</script>`;
+
 function socialLinks(): string {
   return SOCIALS.map(
     x => `<a href="${x.url}" target="_blank" rel="noopener noreferrer" aria-label="The Digital City on ${x.name} (${x.handle})">${x.name}</a>`
@@ -391,6 +399,7 @@ ${opts.markdownPath ? `<link rel="alternate" type="text/markdown" href="${esc(op
 <style>${STYLES}</style>
 ${jsonLdScript(siteGraph([webPageNode(opts.canonicalPath.split("?")[0], opts.title, opts.description), ...(opts.graph || [])]))}
 ${opts.jsonLd ? jsonLdScript(opts.jsonLd) : ""}
+${PLAUSIBLE_SNIPPET}
 </head>
 <body>
 <nav><div class="wrap">
