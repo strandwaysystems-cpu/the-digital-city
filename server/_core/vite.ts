@@ -60,7 +60,17 @@ export function serveStatic(app: Express) {
   }
 
   // index: false so "/" goes through renderSpaShell like every other page.
-  app.use(express.static(distPath, { index: false }));
+  app.use(
+    express.static(distPath, {
+      index: false,
+      // The free guide is offered at signup, so keep the PDF out of search results.
+      setHeaders: (res, filePath) => {
+        if (path.relative(distPath, filePath).startsWith("guides")) {
+          res.setHeader("X-Robots-Tag", "noindex");
+        }
+      },
+    })
+  );
 
   // Everything else is the React app. renderSpaShell adds per-page head tags,
   // JSON-LD and readable fallback content, and returns 404 for unknown paths.

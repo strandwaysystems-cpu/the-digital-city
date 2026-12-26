@@ -30,6 +30,7 @@ import type { Express, Response } from "express";
 import { marked } from "marked";
 import { SOCIALS } from "../shared/socials";
 import { BRAND, SITE_URL, jsonLdScript, siteGraph, webPageNode } from "./brand";
+import { GUIDE_PATH, GUIDE_TITLE } from "../shared/guide";
 import { REACH_EMBED_SRC, REACH_FORM_ID } from "../shared/reach";
 
 export { SITE_URL };
@@ -327,7 +328,7 @@ bar.style.width=Math.max(0,Math.min(1,t>0?-r.top/t:1))*100+'%';};window.addEvent
 document.querySelectorAll('[data-reach-form]').forEach(function(el){
   el.addEventListener('reach:form-submitted', function(){
     var msg = el.parentNode.querySelector('.signup-msg');
-    if (msg) msg.textContent = "You're in. Watch your inbox for the next issue.";
+    if (msg) msg.innerHTML = 'You\\'re in. <a href="${GUIDE_PATH}" target="_blank" rel="noopener">Download ${GUIDE_TITLE} (PDF)</a>';
   });
 });
 `;
@@ -348,8 +349,8 @@ function socialLinks(): string {
 
 function signupCard(source: string): string {
   return `<section class="card">
-  <h3>Get the next one in your inbox</h3>
-  <p style="margin:0;color:var(--muted)">One clear breakdown of how an online business really works, every week. No hype. Unsubscribe anytime.</p>
+  <h3>Get ${GUIDE_TITLE}, free</h3>
+  <p style="margin:0;color:var(--muted)">A 9-page map of the five places value gathers online, and what you could build in each. You'll also get one clear breakdown of how an online business really works, every week. No hype. Unsubscribe anytime.</p>
   <div class="reach-form" data-reach-form="${REACH_FORM_ID}" data-source="${esc(source)}"></div>
   <div class="signup-msg" role="status"></div>
   <p class="follow">Or follow along: ${socialLinks()}</p>
