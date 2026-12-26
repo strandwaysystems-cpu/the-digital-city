@@ -51,6 +51,14 @@ describe("library", () => {
     expect(isVisible({ ...a, status: "draft" }, "2027-01-01")).toBe(false);
   });
 
+  it("loads Plausible on article and index pages", () => {
+    const a = parseArticle("x", sample)!;
+    for (const html of [renderArticle(a), renderIndex([a])]) {
+      expect(html.match(/plausible\.io\/js\/pa-/g)).toHaveLength(1);
+      expect(html).toContain("plausible.init()");
+    }
+  });
+
   it("escapes titles in rendered HTML", () => {
     const html = renderArticle(parseArticle("x", sample)!);
     expect(html).toContain("How &lt;Things&gt; Work");
