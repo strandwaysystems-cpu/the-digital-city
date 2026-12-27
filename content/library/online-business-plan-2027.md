@@ -5,7 +5,7 @@ description: A realistic online business plan for 2027. Three 30-day phases, the
 district: city-planning
 date: 2027-01-04
 dates: published-only
-status: draft
+status: published
 product_name: The 90-Day Digital Property Builder
 product_url: https://buildyourdigitalcity.gumroad.com/l/90-day-builder
 product_pitch: The full workbook behind this plan, with niche scoring, a planner for ten cornerstone pieces, a channel tracker and a 12-week tracker that fits on one page.
