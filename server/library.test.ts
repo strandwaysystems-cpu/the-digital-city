@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   extractFaq,
@@ -57,6 +58,15 @@ describe("library", () => {
       expect(html.match(/plausible\.io\/js\/pa-/g)).toHaveLength(1);
       expect(html).toContain("plausible.init()");
     }
+  });
+
+  it("offers the free guide at signup, with valid page script", () => {
+    const html = renderArticle(parseArticle("x", sample)!);
+    expect(html).toContain("Get The 5 Districts Blueprint, free");
+    const script = html.match(/<script>\s*(\(function[\s\S]*?)<\/script>/)![1];
+    expect(() => new Function(script)).not.toThrow();
+    expect(script).toContain("/guides/5-districts-blueprint.pdf");
+    expect(existsSync("client/public/guides/5-districts-blueprint.pdf")).toBe(true);
   });
 
   it("escapes titles in rendered HTML", () => {
