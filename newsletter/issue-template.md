@@ -3,7 +3,7 @@
 Draft the issue here each Tuesday, then put it into Hostinger Reach: copy last
 week's campaign (or start from the "The Digital City Times - weekly issue"
 template, also in `newsletter/reach-template.html`), replace the bracketed
-placeholders, send yourself a test, and send it by hand on Thursday.
+placeholders, send yourself a test, and send it by hand on Monday.
 Target: 300–450 words, about 1 hour.
 
 **Name:** still to decide (working ideas: *The Digital City Times*,
