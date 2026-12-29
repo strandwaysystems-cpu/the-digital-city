@@ -5,7 +5,7 @@ description: What is a digital asset? The three meanings of the term, examples a
 district: city-planning
 date: 2027-01-11
 dates: published-only
-status: draft
+status: published
 product_name: Owner vs. Renter Self-Assessment
 product_url: https://buildyourdigitalcity.gumroad.com/l/owner-vs-renter
 product_pitch: A 25-question audit of what you own online today. Score your position, spot the renter patterns, and get a first move for your district.
