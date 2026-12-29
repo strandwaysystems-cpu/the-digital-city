@@ -13,7 +13,7 @@
  */
 
 import { motion, type Transition, type Variants } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -30,6 +30,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { SOCIALS } from "@shared/socials";
+import { GUIDE_PATH, GUIDE_TITLE } from "@shared/guide";
 import { REACH_FORM_ID } from "@shared/reach";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -211,26 +212,45 @@ function NavBar() {
 function EmailCapture({ variant = "hero" }: { variant?: "hero" | "footer" }) {
   // Reach's embed script (loaded in index.html) turns this div into the
   // Hostinger Reach signup form and fires "reach:form-submitted" on success.
+  // On success we show the free guide's download link right here, because the
+  // current Reach plan can't send it by automated email.
   const ref = useRef<HTMLDivElement>(null);
+  const [submitted, setSubmitted] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const onSubmitted = () =>
+    const onSubmitted = () => {
+      setSubmitted(true);
       toast.success("Welcome to The Digital City!", {
-        description: "You're on the list. Watch your inbox for the next issue.",
+        description: "You're on the list. Your free guide is ready to download.",
       });
+    };
     el.addEventListener("reach:form-submitted", onSubmitted);
     return () => el.removeEventListener("reach:form-submitted", onSubmitted);
   }, []);
 
   return (
-    <div
-      ref={ref}
-      className="w-full max-w-md min-h-[52px]"
-      data-reach-form={REACH_FORM_ID}
-      data-variant={variant}
-      aria-label="Newsletter signup"
-    />
+    <div className="w-full max-w-md">
+      <div
+        ref={ref}
+        className="min-h-[52px]"
+        data-reach-form={REACH_FORM_ID}
+        data-variant={variant}
+        aria-label="Newsletter signup"
+      />
+      <div role="status">
+        {submitted && (
+          <a
+            href={GUIDE_PATH}
+            target="_blank"
+            rel="noopener"
+            className="btn-neon mt-4 inline-block px-6 py-3 text-sm font-semibold"
+          >
+            Download {GUIDE_TITLE} (PDF)
+          </a>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -299,7 +319,7 @@ function HeroSection() {
           >
             <EmailCapture variant="hero" />
             <p className="text-xs text-white/25 font-medium">
-              Free weekly newsletter. No spam, unsubscribe anytime.
+              Get {GUIDE_TITLE}, a free 9-page guide, plus one email a week. Unsubscribe anytime.
             </p>
             <Link
               href="/store"
@@ -806,7 +826,7 @@ function EmailCaptureSection() {
           </motion.h2>
 
           <motion.p variants={fadeUp} className="text-white/45 mb-10 leading-relaxed max-w-lg mx-auto">
-            Join the builders who are learning to see the digital economy for what it is — and building their stake in it. One clear breakdown of how an online business works, every week. Free.
+            Join the builders who are learning to see the digital economy for what it is — and building their stake in it. Sign up for {GUIDE_TITLE}, a free guide to where value gathers online, and one clear breakdown of how an online business works every week.
           </motion.p>
 
           <motion.div variants={fadeUp} className="flex justify-center">

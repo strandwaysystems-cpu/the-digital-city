@@ -40,9 +40,8 @@ tool reviews trustworthy, and it's what Google rewards.
 
 | Day | Task | Time |
 |---|---|---|
-| Monday | Write the week's Library article and publish it | 2 h |
-| Tuesday | Write the newspaper issue (`newsletter/issue-template.md`). In Reach, copy last week's campaign (or start from the "The Digital City Times - weekly issue" template), fill it in and send a test to yourself | 1 h |
-| Thursday | Send the issue in Reach (scheduled sending isn't on the current plan, so send it by hand) | 5 min |
+| Monday | Publish the week's Library article and send the issue in Reach (scheduled sending isn't on the current plan, so send it by hand) | 15 min |
+| Tuesday | Write or edit next Monday's article, then the newspaper issue (`newsletter/issue-template.md`). In Reach, copy last week's campaign (or start from the "The Digital City Times - weekly issue" template), fill it in and send a test to yourself | 3 h |
 | Wednesday | Make 3 short posts from the article and schedule them on TikTok, Instagram and X | 1.5 h |
 | Friday | Weekly scorecard (below) | 30 min |
 
