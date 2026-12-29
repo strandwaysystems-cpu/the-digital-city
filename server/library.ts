@@ -122,7 +122,7 @@ export function enhanceHtml(html: string): { html: string; toc: { id: string; te
     while (used.has(id)) id += "-x";
     used.add(id);
     n += 1;
-    toc.push({ id, text });
+    toc.push({ id, text: unesc(text) });
     return `<h2 id="${id}"><span class="num">${String(n).padStart(2, "0")}</span>${inner}</h2>`;
   });
   out = out.replace(/<table>([\s\S]*?)<\/table>/g, '<div class="table-wrap"><table>$1</table></div>');
@@ -174,6 +174,16 @@ export function loadArticles(): Article[] {
   articles.sort((a, b) => b.date.localeCompare(a.date));
   cache = { at: Date.now(), articles };
   return articles;
+}
+
+/** Undoes the entities the Markdown renderer writes, so text can be escaped once on output. */
+function unesc(s: string): string {
+  return s
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
 }
 
 export function visibleArticles(): Article[] {

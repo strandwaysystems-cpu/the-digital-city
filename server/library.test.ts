@@ -93,6 +93,12 @@ describe("library", () => {
 });
 
 describe("enhanceHtml", () => {
+  it("gives toc entries plain text, so quotes and apostrophes show correctly", async () => {
+    const { enhanceHtml } = await import("./library");
+    const { toc } = enhanceHtml("<p>Intro</p><h2>What&#39;s a &quot;digital asset&quot; &amp; why?</h2>");
+    expect(toc[0].text).toBe(`What's a "digital asset" & why?`);
+  });
+
   it("numbers h2s, builds a toc, wraps tables and styles flows, tips and notes", async () => {
     const { enhanceHtml } = await import("./library");
     const { html, toc } = enhanceHtml(
