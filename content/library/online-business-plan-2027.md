@@ -3,7 +3,7 @@ title: How to Plan Your Online Business for 2027 in 90 Days
 seo_title: "Online Business Plan 2027: A Realistic 90-Day Plan for One"
 description: A realistic online business plan for 2027. Three 30-day phases, the gate to pass before each next step, and the weekly hours it takes if you work alone.
 district: city-planning
-date: 2027-01-04
+date: 2027-01-01
 dates: published-only
 status: published
 product_name: The 90-Day Digital Property Builder
