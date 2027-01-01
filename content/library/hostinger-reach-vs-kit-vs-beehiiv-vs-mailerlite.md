@@ -3,7 +3,7 @@ title: "Hostinger Reach vs Kit vs Beehiiv vs MailerLite: Which Newsletter Platfo
 seo_title: "Kit vs Beehiiv vs MailerLite vs Hostinger Reach (2027)"
 description: Kit vs Beehiiv vs MailerLite vs Hostinger Reach. What each free plan leaves out, what 1,000 subscribers cost, and how to take your list with you.
 district: attention-media
-date: 2027-01-18
+date: 2027-01-15
 dates: published-only
 status: draft
 product_name: The 90-Day Digital Property Builder
