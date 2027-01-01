@@ -3,7 +3,7 @@ title: What Is a Digital Asset? A Plain Guide for People Who Build Online
 seo_title: "What Is a Digital Asset? Plain Guide With Examples"
 description: What is a digital asset? The three meanings of the term, examples a small online business can own, and a five-question test to tell if yours counts.
 district: city-planning
-date: 2027-01-11
+date: 2027-01-04
 dates: published-only
 status: published
 product_name: Owner vs. Renter Self-Assessment
