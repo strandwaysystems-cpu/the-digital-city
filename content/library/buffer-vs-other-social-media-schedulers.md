@@ -3,7 +3,7 @@ title: "Buffer vs Metricool, Publer, Postiz, Hootsuite and Later: Which Social M
 seo_title: "Buffer Alternatives: 6 Social Media Schedulers Compared (2027)"
 description: Buffer alternatives compared for solo builders. What Metricool, Publer, Postiz, Hootsuite and Later cost, and which networks each one leaves out.
 district: attention-media
-date: 2027-01-13
+date: 2027-01-11
 dates: published-only
 status: draft
 product_name: The Digital City Prompt Kit
